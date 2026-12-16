@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://aisla-rkeh34or8-laju4.vercel.app/sitemap.xml
