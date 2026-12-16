@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Free Percentage Calculator Online | Aisla</title>
+    <meta name="description" content="Calculate percentages, percentage increases and decreases instantly with Aisla's free online percentage calculator.">
+    <meta name="robots" content="index, follow">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8fc;
+            color: #24243a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #ededf3;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #17172f;
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #7255e8;
+        }
+
+        .back-link {
+            color: #7255e8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            color: #17172f;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #77778c;
+            max-width: 570px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto 65px;
+            padding: 0 20px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .calculator-card {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 15px;
+            padding: 26px;
+            box-shadow: 0 8px 25px rgba(30, 20, 70, 0.04);
+        }
+
+        .calculator-card h2 {
+            font-size: 19px;
+            color: #17172f;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #77778c;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 16px 0 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e2e0ea;
+            border-radius: 8px;
+            outline: none;
+            font: inherit;
+            background: white;
+            color: #24243a;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #7255e8;
+            box-shadow: 0 0 0 3px rgba(114, 85, 232, 0.08);
+        }
+
+        .primary-button,
+        .secondary-button {
+            width: 100%;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #7255e8;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #5e42cd;
+        }
+
+        .secondary-button {
+            background: #f1edff;
+            color: #7255e8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 17px;
+            border-radius: 10px;
+            background: #f1edff;
+            border: 1px solid #e6ddff;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-label {
+            color: #77778c;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            color: #7255e8;
+            font-size: 27px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .result-detail {
+            color: #55556a;
+            font-size: 12px;
+            margin-top: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .message {
+            font-size: 12px;
+            margin-top: 12px;
+            color: #c62828;
+            min-height: 18px;
+        }
+
+        .tip-section {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 22px;
+        }
+
+        .tip-section h2 {
+            font-size: 18px;
+            color: #17172f;
+            margin-bottom: 12px;
+        }
+
+        .tip-section p {
+            font-size: 13px;
+            color: #77778c;
+            margin-bottom: 9px;
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 8px;
+            background: #f1edff;
+            color: #5e42cd;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 25px 20px;
+            background: white;
+            border-top: 1px solid #ededf3;
+            text-align: center;
+            color: #77778c;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-card {
+                padding: 22px 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Aisla<span>.</span></a>
+    <a href="index.html" class="back-link">← All Tools</a>
+</header>
+
+<section class="hero">
+    <h1>Percentage Calculator</h1>
+    <p>
+        Calculate percentages, compare values and work out
+        percentage increases or decreases in seconds.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="calculator-grid">
+
+        <!-- PERCENTAGE OF A NUMBER -->
+
+        <section class="calculator-card">
+
+            <h2>1. Find a Percentage</h2>
+
+            <p class="description">
+                Calculate a percentage of any number.
+            </p>
+
+            <label for="percentage">Percentage (%)</label>
+
+            <input type="number"
+                id="percentage"
+                placeholder="e.g. 20"
+                step="any">
+
+            <label for="base-number">Number</label>
+
+            <input type="number"
+                id="base-number"
+                placeholder="e.g. 500"
+                step="any">
+
+            <button class="primary-button" id="calculate-of">
+                Calculate
+            </button>
+
+            <div class="result" id="result-of" aria-live="polite">
+                <p class="result-label">Your Result</p>
+                <p class="result-value" id="value-of"></p>
+                <p class="result-detail" id="detail-of"></p>
+            </div>
+
+            <p class="message" id="message-of"></p>
+
+        </section>
+
+        <!-- WHAT PERCENTAGE -->
+
+        <section class="calculator-card">
+
+            <h2>2. What Percentage?</h2>
+
+            <p class="description">
+                Find what percentage one number is of another.
+            </p>
+
+            <label for="part-number">First Number</label>
+
+            <input type="number"
+                id="part-number"
+                placeholder="e.g. 50"
+                step="any">
+
+            <label for="whole-number">Second Number</label>
+
+            <input type="number"
+                id="whole-number"
+                placeholder="e.g. 200"
+                step="any">
+
+            <button class="primary-button" id="calculate-what">
+                Calculate
+            </button>
+
+            <div class="result" id="result-what" aria-live="polite">
+                <p class="result-label">Your Result</p>
+                <p class="result-value" id="value-what"></p>
+                <p class="result-detail" id="detail-what"></p>
+            </div>
+
+            <p class="message" id="message-what"></p>
+
+        </section>
+
+        <!-- INCREASE OR DECREASE -->
+
+        <section class="calculator-card">
+
+            <h2>3. Percentage Change</h2>
+
+            <p class="description">
+                Calculate the percentage increase or decrease
+                between two values.
+            </p>
+
+            <label for="old-value">Original Value</label>
+
+            <input type="number"
+                id="old-value"
+                placeholder="e.g. 100"
+                step="any">
+
+            <label for="new-value">New Value</label>
+
+            <input type="number"
+                id="new-value"
+                placeholder="e.g. 150"
+                step="any">
+
+            <button class="primary-button" id="calculate-change">
+                Calculate Change
+            </button>
+
+            <div class="result" id="result-change" aria-live="polite">
+                <p class="result-label">Percentage Change</p>
+                <p class="result-value" id="value-change"></p>
+                <p class="result-detail" id="detail-change"></p>
+            </div>
+
+            <p class="message" id="message-change"></p>
+
+        </section>
+
+        <!-- ADD OR SUBTRACT PERCENTAGE -->
+
+        <section class="calculator-card">
+
+            <h2>4. Add or Subtract Percentage</h2>
+
+            <p class="description">
+                Find the final value after adding or removing
+                a percentage.
+            </p>
+
+            <label for="adjust-value">Original Number</label>
+
+            <input type="number"
+                id="adjust-value"
+                placeholder="e.g. 1000"
+                step="any">
+
+            <label for="adjust-percentage">Percentage (%)</label>
+
+            <input type="number"
+                id="adjust-percentage"
+                placeholder="e.g. 15"
+                step="any">
+
+            <label for="adjust-type">Operation</label>
+
+            <select id="adjust-type">
+                <option value="add">Add Percentage</option>
+                <option value="subtract">Subtract Percentage</option>
+            </select>
+
+            <button class="primary-button" id="calculate-adjust">
+                Calculate Final Value
+            </button>
+
+            <div class="result" id="result-adjust" aria-live="polite">
+                <p class="result-label">Final Value</p>
+                <p class="result-value" id="value-adjust"></p>
+                <p class="result-detail" id="detail-adjust"></p>
+            </div>
+
+            <p class="message" id="message-adjust"></p>
+
+        </section>
+
+    </div>
+
+    <section class="tip-section">
+        <h2>How to Calculate Percentages</h2>
+
+        <p>
+            <strong>Find a percentage:</strong>
+            Percentage ÷ 100 × Number.
+        </p>
+
+        <p>
+            <strong>Find what percentage:</strong>
+            First Number ÷ Second Number × 100.
+        </p>
+
+        <p>
+            <strong>Percentage change:</strong>
+            (New Value − Original Value) ÷ Original Value × 100.
+        </p>
+
+        <p>
+            <strong>Add or subtract:</strong>
+            Calculate the percentage amount and add it to
+            or subtract it from the original number.
+        </p>
+    </section>
+
+    <div class="privacy-note">
+        🔒 All calculations happen directly in your browser.
+        Aisla does not upload or save your numbers.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Aisla. Free online tools for everyone.
+</footer>
+
+<script>
+    // FORMAT NUMBERS
+
+    function formatNumber(number) {
+        return new Intl.NumberFormat("en-US", {
+            maximumFractionDigits: 8
+        }).format(number);
+    }
+
+    // GET A VALID NUMBER
+
+    function getNumber(id) {
+        const input = document.getElementById(id);
+        const raw = input.value.trim();
+
+        if (raw === "") {
+            return { valid: false, value: null };
+        }
+
+        const value = Number(raw);
+
+        return {
+            valid: Number.isFinite(value),
+            value
+        };
+    }
+
+    // DISPLAY RESULTS
+
+    function showResult(resultId, valueId, detailId, value, detail) {
+        document.getElementById(valueId).textContent = value;
+        document.getElementById(detailId).textContent = detail;
+
+        document.getElementById(resultId).classList.add("show");
+    }
+
+    function showError(messageId, text) {
+        document.getElementById(messageId).textContent = text;
+    }
+
+    function clearError(messageId) {
+        document.getElementById(messageId).textContent = "";
+    }
+
+    // 1. FIND A PERCENTAGE OF A NUMBER
+
+    document.getElementById("calculate-of").addEventListener("click", () => {
+        clearError("message-of");
+
+        const percentage = getNumber("percentage");
+        const number = getNumber("base-number");
+
+        if (!percentage.valid || !number.valid) {
+            showError("message-of", "Please enter both numbers correctly.");
+            return;
+        }
+
+        const result = percentage.value / 100 * number.value;
+
+        showResult(
+            "result-of",
+            "value-of",
+            "detail-of",
+            formatNumber(result),
+            formatNumber(percentage.value) + "% of " +
+            formatNumber(number.value) + " equals " +
+            formatNumber(result) + "."
+        );
+    });
+
+    // 2. WHAT PERCENTAGE IS ONE NUMBER OF ANOTHER?
+
+    document.getElementById("calculate-what").addEventListener("click", () => {
+        clearError("message-what");
+
+        const part = getNumber("part-number");
+        const whole = getNumber("whole-number");
+
+        if (!part.valid || !whole.valid) {
+            showError("message-what", "Please enter both numbers correctly.");
+            return;
+        }
+
+        if (whole.value === 0) {
+            showError("message-what", "The second number cannot be zero.");
+            return;
+        }
+
+        const result = (part.value / whole.value) * 100;
+
+        showResult(
+            "result-what",
+            "value-what",
+            "detail-what",
+            formatNumber(result) + "%",
+            formatNumber(part.value) + " is " +
+            formatNumber(result) + "% of " +
+            formatNumber(whole.value) + "."
+        );
+    });
+
+    // 3. PERCENTAGE INCREASE OR DECREASE
+
+    document.getElementById("calculate-change").addEventListener("click", () => {
+        clearError("message-change");
+
+        const oldValue = getNumber("old-value");
+        const newValue = getNumber("new-value");
+
+        if (!oldValue.valid || !newValue.valid) {
+            showError("message-change", "Please enter both values correctly.");
+            return;
+        }
+
+        if (oldValue.value === 0) {
+            showError(
+                "message-change",
+                "Percentage change cannot be calculated from an original value of zero."
+            );
+            return;
+        }
+
+        const difference = newValue.value - oldValue.value;
+        const change = (difference / Math.abs(oldValue.value)) * 100;
+
+        let direction;
+
+        if (change > 0) {
+            direction = "Increase";
+        } else if (change < 0) {
+            direction = "Decrease";
+        } else {
+            direction = "No change";
+        }
+
+        const resultText =
+            change > 0 ? "+" + formatNumber(change) + "%" :
+            change < 0 ? formatNumber(change) + "%" :
+            "0%";
+
+        showResult(
+            "result-change",
+            "value-change",
+            "detail-change",
+            resultText,
+            direction + " of " + formatNumber(Math.abs(change)) +
+            "%. Difference: " + formatNumber(Math.abs(difference)) + "."
+        );
+    });
+
+    // 4. ADD OR SUBTRACT A PERCENTAGE
+
+    document.getElementById("calculate-adjust").addEventListener("click", () => {
+        clearError("message-adjust");
+
+        const original = getNumber("adjust-value");
+        const percentage = getNumber("adjust-percentage");
+
+        if (!original.valid || !percentage.valid) {
+            showError(
+                "message-adjust",
+                "Please enter both numbers correctly."
+            );
+            return;
+        }
+
+        const operation = document.getElementById("adjust-type").value;
+
+        const amount = Math.abs(original.value) *
+            (percentage.value / 100);
+
+        let finalValue;
+        let operationText;
+
+        if (operation === "add") {
+            finalValue = original.value + amount;
+            operationText = "Amount added: ";
+        } else {
+            finalValue = original.value - amount;
+            operationText = "Amount subtracted: ";
+        }
+
+        showResult(
+            "result-adjust",
+            "value-adjust",
+            "detail-adjust",
+            formatNumber(finalValue),
+            operationText + formatNumber(amount) +
+            ". Original value: " + formatNumber(original.value) + "."
+        );
+    });
+</script>
+
+</body>
+</html>
