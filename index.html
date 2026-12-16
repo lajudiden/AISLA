@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Aisla — Free Online Tools for Everyone</title>
+<meta name="description" content="Use Aisla's free online tools for PDF conversion, image and video compression, QR codes, word counting, calculations and password generation.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--navy:#17172f;
+--purple:#7255e8;
+--light-purple:#f1edff;
+--text:#24243a;
+--muted:#77778c;
+--border:#ededf3;
+}
+
+body{
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+background:#fff;
+color:var(--text);
+line-height:1.6;
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+
+.navbar{
+padding:19px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--border);
+background:white;
+position:relative;
+z-index:10;
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+letter-spacing:-1.5px;
+color:var(--navy);
+}
+
+.logo span,.footer-logo span{color:var(--purple)}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:30px;
+color:#55556a;
+font-size:14px;
+}
+
+.nav-links a:hover,.footer-links a:hover{color:var(--purple)}
+
+.nav-cta{
+background:var(--navy);
+color:white;
+padding:11px 20px;
+border-radius:9px;
+font-size:13px;
+font-weight:600;
+}
+
+.menu-button{
+display:none;
+background:none;
+border:none;
+font-size:25px;
+cursor:pointer;
+color:var(--navy);
+}
+
+.hero{
+text-align:center;
+padding:95px 20px 75px;
+background:radial-gradient(circle at 50% 0%,#f1edff 0%,#fff 65%);
+}
+
+.hero-label{
+display:inline-block;
+background:var(--light-purple);
+color:var(--purple);
+padding:8px 15px;
+border-radius:30px;
+font-size:12px;
+font-weight:700;
+margin-bottom:22px;
+}
+
+.hero h1{
+max-width:850px;
+margin:0 auto 20px;
+font-size:clamp(38px,6vw,66px);
+line-height:1.12;
+letter-spacing:-2.8px;
+color:var(--navy);
+}
+
+.hero h1 span{color:var(--purple)}
+
+.hero p{
+max-width:570px;
+margin:0 auto 32px;
+color:var(--muted);
+font-size:16px;
+}
+
+.hero-button{
+display:inline-block;
+padding:15px 27px;
+background:var(--purple);
+color:white;
+border-radius:9px;
+font-size:14px;
+font-weight:700;
+transition:.2s;
+}
+
+.hero-button:hover{
+background:#5e42cd;
+transform:translateY(-2px);
+}
+
+.tools-section{
+padding:65px 7% 85px;
+max-width:1450px;
+margin:auto;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:35px;
+}
+
+.section-heading h2{
+font-size:34px;
+letter-spacing:-1px;
+color:var(--navy);
+}
+
+.section-heading p{
+color:var(--muted);
+margin-top:8px;
+font-size:14px;
+}
+
+.search-box{
+max-width:540px;
+margin:0 auto 45px;
+position:relative;
+}
+
+.search-box input{
+width:100%;
+padding:16px 20px 16px 48px;
+border:1px solid var(--border);
+border-radius:11px;
+outline:none;
+background:#fafaff;
+font-size:14px;
+}
+
+.search-box input:focus{border-color:var(--purple)}
+
+.search-icon{
+position:absolute;
+left:17px;
+top:14px;
+color:var(--muted);
+font-size:19px;
+}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.tool-card{
+display:block;
+padding:27px;
+border:1px solid var(--border);
+border-radius:15px;
+background:white;
+transition:.25s;
+}
+
+.tool-card:hover{
+border-color:#d6ccff;
+transform:translateY(-5px);
+box-shadow:0 12px 30px rgba(35,25,80,.07);
+}
+
+.tool-card:focus-visible{
+outline:3px solid var(--purple);
+outline-offset:3px;
+}
+
+.tool-icon{
+width:53px;
+height:53px;
+border-radius:13px;
+background:var(--light-purple);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:25px;
+margin-bottom:20px;
+}
+
+.tool-card h3{
+color:var(--navy);
+font-size:18px;
+margin-bottom:8px;
+}
+
+.tool-card p{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+}
+
+.tool-arrow{
+display:inline-block;
+margin-top:19px;
+color:var(--purple);
+font-weight:700;
+font-size:13px;
+}
+
+.tool-card[hidden]{display:none}
+
+.no-results{
+display:none;
+text-align:center;
+padding:35px;
+color:var(--muted);
+grid-column:1/-1;
+}
+
+.features{
+padding:65px 7%;
+background:#f8f7fc;
+text-align:center;
+}
+
+.features h2{
+font-size:30px;
+color:var(--navy);
+margin-bottom:35px;
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+max-width:1150px;
+margin:auto;
+}
+
+.feature-icon{font-size:28px;margin-bottom:12px}
+.feature h3{font-size:16px;margin-bottom:8px;color:var(--navy)}
+.feature p{font-size:13px;color:var(--muted)}
+
+footer{
+padding:38px 7%;
+text-align:center;
+border-top:1px solid var(--border);
+background:white;
+}
+
+.footer-logo{
+font-weight:800;
+font-size:26px;
+color:var(--navy);
+margin-bottom:8px;
+}
+
+footer p{color:var(--muted);font-size:13px}
+
+.footer-links{
+margin:20px 0;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px 24px;
+}
+
+.footer-links a{font-size:13px;color:var(--muted)}
+
+.footer-bottom{
+padding-top:20px;
+border-top:1px solid var(--border);
+}
+
+@media(max-width:850px){
+.tools-grid{grid-template-columns:repeat(2,1fr)}
+.nav-links{gap:15px}
+}
+
+@media(max-width:600px){
+.navbar{padding:16px 5%}
+.menu-button{display:block}
+
+.nav-links{
+display:none;
+position:absolute;
+top:67px;
+left:0;
+right:0;
+background:white;
+padding:22px;
+flex-direction:column;
+align-items:flex-start;
+gap:20px;
+border-bottom:1px solid var(--border);
+}
+
+.nav-links.open{display:flex}
+.nav-cta{display:none}
+
+.hero{padding:75px 20px 60px}
+.hero h1{letter-spacing:-1.5px}
+
+.tools-section{padding:50px 5%}
+.section-heading h2{font-size:27px}
+
+.tools-grid{grid-template-columns:1fr;gap:15px}
+.tool-card{padding:23px}
+
+.features-grid{grid-template-columns:1fr;gap:30px}
+footer{padding:35px 5%}
+.footer-links{gap:12px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<a href="index.html" class="logo">Aisla<span>.</span></a>
+
+<nav class="nav-links" id="nav-links">
+<a href="#home">Home</a>
+<a href="#tools">All Tools</a>
+<a href="about.html">About Us</a>
+<a href="#features">Why Aisla?</a>
+</nav>
+
+<a href="#tools" class="nav-cta">Explore Tools</a>
+
+<button class="menu-button" id="menu-button"
+aria-label="Toggle navigation"
+aria-expanded="false">☰</button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<span class="hero-label">✦ YOUR EVERYDAY DIGITAL TOOLKIT</span>
+
+<h1>Everything you need.<br>
+<span>All in one place.</span></h1>
+
+<p>
+Simple, useful and free online tools to help you
+get things done faster. No complicated setup.
+Just choose a tool and get started.
+</p>
+
+<a href="#tools" class="hero-button">Explore Free Tools →</a>
+</section>
+
+<section class="tools-section" id="tools">
+
+<div class="section-heading">
+<h2>Explore Our Tools</h2>
+<p>Find the right tool for whatever you need to do.</p>
+</div>
+
+<div class="search-box">
+<span class="search-icon">⌕</span>
+<input type="search" id="tool-search"
+placeholder="Search for a tool..."
+aria-label="Search online tools">
+</div>
+
+<div class="tools-grid">
+
+<a class="tool-card" href="pdf-converter.html"
+data-name="pdf converter images text documents">
+<div class="tool-icon">📄</div>
+<h3>PDF Converter</h3>
+<p>Convert images and text into downloadable PDF documents.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="image-compressor.html"
+data-name="image compressor photo jpg png webp">
+<div class="tool-icon">🖼️</div>
+<h3>Image Compressor</h3>
+<p>Reduce image file sizes while preserving excellent visual quality.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="video-compressor.html"
+data-name="video compressor mp4 hd whatsapp video">
+<div class="tool-icon">🎬</div>
+<h3>Video Compressor</h3>
+<p>Compress videos and prepare high-quality MP4 files for sharing.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="qr-generator.html"
+data-name="qr code generator website links text">
+<div class="tool-icon">▦</div>
+<h3>QR Code Generator</h3>
+<p>Create and download QR codes for websites, links and text.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="word-counter.html"
+data-name="word counter characters sentences paragraphs">
+<div class="tool-icon">⌨️</div>
+<h3>Word Counter</h3>
+<p>Count words, characters, sentences and paragraphs instantly.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="percentage-calculator.html"
+data-name="percentage calculator increase decrease maths">
+<div class="tool-icon">％</div>
+<h3>Percentage Calculator</h3>
+<p>Calculate percentages and percentage increases or decreases.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<a class="tool-card" href="password-generator.html"
+data-name="password generator encrypted password vault">
+<div class="tool-icon">🔐</div>
+<h3>Password Generator</h3>
+<p>Generate random passwords and save them in your encrypted vault.</p>
+<span class="tool-arrow">Open Tool →</span>
+</a>
+
+<div class="no-results" id="no-results">
+No matching tools found. Try another search.
+</div>
+
+</div>
+</section>
+
+<section class="features" id="features">
+<h2>Why Choose Aisla?</h2>
+
+<div class="features-grid">
+
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<h3>Fast & Simple</h3>
+<p>Get useful results without complicated steps.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🌐</div>
+<h3>Available Online</h3>
+<p>Access your favourite tools across different devices.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">✦</div>
+<h3>Free to Use</h3>
+<p>Useful everyday tools without a subscription.</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+
+<div class="footer-logo">Aisla<span>.</span></div>
+<p>Your everyday digital toolkit.</p>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="#tools">All Tools</a>
+<a href="about.html">About Us</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 Aisla. All rights reserved.</p>
+</div>
+
+</footer>
+
+<script>
+const menuButton = document.getElementById("menu-button");
+const navLinks = document.getElementById("nav-links");
+const searchInput = document.getElementById("tool-search");
+
+const toolCards = document.querySelectorAll(".tool-card");
+const noResults = document.getElementById("no-results");
+
+menuButton.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+    });
+});
+
+searchInput.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    toolCards.forEach(card => {
+        const searchableText = (
+            card.dataset.name + " " + card.innerText
+        ).toLowerCase();
+
+        const matches = searchableText.includes(query);
+        card.hidden = !matches;
+
+        if (matches) visibleCount++;
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+</body>
+</html>

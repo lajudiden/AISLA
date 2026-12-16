@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Free Word Counter Online | Aisla</title>
+    <meta name="description" content="Count words, characters, sentences and paragraphs instantly with Aisla's free online word counter.">
+    <meta name="robots" content="index, follow">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8fc;
+            color: #24243a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #ededf3;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #17172f;
+            font-size: 26px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #7255e8;
+        }
+
+        .back-link {
+            color: #7255e8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            color: #17172f;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #77778c;
+            max-width: 570px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 65px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(30, 20, 70, 0.04);
+        }
+
+        .card h2 {
+            font-size: 21px;
+            color: #17172f;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #77778c;
+            margin-bottom: 22px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            padding: 18px;
+            border: 1px solid #e2e0ea;
+            border-radius: 10px;
+            outline: none;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #24243a;
+        }
+
+        textarea:focus {
+            border-color: #7255e8;
+            box-shadow: 0 0 0 3px rgba(114, 85, 232, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 23px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border: 1px solid #ededf3;
+            border-radius: 11px;
+            background: #fff;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #77778c;
+            margin-bottom: 6px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            color: #17172f;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card.highlight {
+            background: #f1edff;
+            border-color: #e6ddff;
+        }
+
+        .stat-card.highlight h3 {
+            color: #7255e8;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .primary-button {
+            background: #7255e8;
+            color: white;
+            flex: 1;
+        }
+
+        .primary-button:hover {
+            background: #5e42cd;
+        }
+
+        .secondary-button {
+            background: #f1edff;
+            color: #7255e8;
+        }
+
+        .secondary-button:hover {
+            background: #e6ddff;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .reading-info {
+            margin-top: 25px;
+            padding: 17px;
+            background: #faf9ff;
+            border: 1px solid #ededf3;
+            border-radius: 10px;
+        }
+
+        .reading-info h3 {
+            font-size: 15px;
+            color: #17172f;
+            margin-bottom: 8px;
+        }
+
+        .reading-info p {
+            font-size: 13px;
+            color: #77778c;
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 8px;
+            background: #f1edff;
+            color: #5e42cd;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 25px 20px;
+            background: white;
+            border-top: 1px solid #ededf3;
+            text-align: center;
+            color: #77778c;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .card {
+                padding: 21px 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
+            }
+
+            textarea {
+                min-height: 230px;
+            }
+        }
+
+        @media(max-width: 350px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Aisla<span>.</span></a>
+    <a href="index.html" class="back-link">← All Tools</a>
+</header>
+
+<section class="hero">
+    <h1>Word Counter</h1>
+    <p>
+        Count words, characters, sentences and paragraphs
+        instantly. Just type or paste your text.
+    </p>
+</section>
+
+<main class="container">
+
+    <section class="card">
+
+        <h2>Count Your Text</h2>
+
+        <p class="description">
+            Start typing or paste your text below.
+            Your statistics update automatically.
+        </p>
+
+        <textarea
+            id="text-input"
+            placeholder="Start typing or paste your text here..."
+            spellcheck="true"
+            aria-label="Enter text to count"
+        ></textarea>
+
+        <div class="stats-grid">
+
+            <div class="stat-card highlight">
+                <p>Words</p>
+                <h3 id="word-count">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Characters</p>
+                <h3 id="character-count">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Characters (without spaces)</p>
+                <h3 id="no-space-count">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Sentences</p>
+                <h3 id="sentence-count">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Paragraphs</p>
+                <h3 id="paragraph-count">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Lines</p>
+                <h3 id="line-count">0</h3>
+            </div>
+
+        </div>
+
+        <div class="reading-info">
+            <h3>Reading Time</h3>
+            <p id="reading-time">Approximately 0 minutes</p>
+        </div>
+
+        <div class="actions">
+
+            <button class="primary-button" id="copy-button">
+                Copy Text
+            </button>
+
+            <button class="secondary-button" id="clear-button">
+                Clear Text
+            </button>
+
+        </div>
+
+        <p id="message"
+            class="description"
+            aria-live="polite"
+            style="margin-top:15px;margin-bottom:0;"></p>
+
+        <div class="privacy-note">
+            🔒 Your text is processed directly in your browser.
+            Aisla does not upload or save your writing.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Aisla. Free online tools for everyone.
+</footer>
+
+<script>
+    const textInput = document.getElementById("text-input");
+    const message = document.getElementById("message");
+
+    const wordCount = document.getElementById("word-count");
+    const characterCount = document.getElementById("character-count");
+    const noSpaceCount = document.getElementById("no-space-count");
+    const sentenceCount = document.getElementById("sentence-count");
+    const paragraphCount = document.getElementById("paragraph-count");
+    const lineCount = document.getElementById("line-count");
+    const readingTime = document.getElementById("reading-time");
+
+    const copyButton = document.getElementById("copy-button");
+    const clearButton = document.getElementById("clear-button");
+
+    // WORD COUNT
+
+    function countWords(text) {
+        const trimmed = text.trim();
+
+        if (!trimmed) return 0;
+
+        return (trimmed.match(/\S+/gu) || []).length;
+    }
+
+    // CHARACTER COUNT
+
+    function countCharacters(text) {
+        return Array.from(text).length;
+    }
+
+    // CHARACTER COUNT WITHOUT WHITESPACE
+
+    function countWithoutSpaces(text) {
+        return Array.from(text.replace(/\s/gu, "")).length;
+    }
+
+    // SENTENCE COUNT
+
+    function countSentences(text) {
+        const trimmed = text.trim();
+
+        if (!trimmed) return 0;
+
+        const matches = trimmed.match(/[.!?]+(?=\s|$|["'”’)\]])/gu);
+
+        return matches ? matches.length : 0;
+    }
+
+    // PARAGRAPH COUNT
+
+    function countParagraphs(text) {
+        const trimmed = text.trim();
+
+        if (!trimmed) return 0;
+
+        return trimmed.split(/\n\s*\n+/u).filter(
+            paragraph => paragraph.trim().length > 0
+        ).length;
+    }
+
+    // LINE COUNT
+
+    function countLines(text) {
+        if (!text.length) return 0;
+
+        return text.split(/\r\n|\r|\n/u).length;
+    }
+
+    // READING TIME
+
+    function calculateReadingTime(words) {
+        if (words === 0) {
+            return "Approximately 0 minutes";
+        }
+
+        const minutes = words / 200;
+
+        if (minutes < 1) {
+            return "Less than 1 minute";
+        }
+
+        if (minutes < 60) {
+            return "Approximately " +
+                Math.ceil(minutes) + " minute(s)";
+        }
+
+        const hours = Math.floor(minutes / 60);
+        const remainingMinutes = Math.ceil(minutes % 60);
+
+        return "Approximately " + hours + " hour(s) " +
+            remainingMinutes + " minute(s)";
+    }
+
+    // UPDATE ALL STATISTICS
+
+    function updateStatistics() {
+        const text = textInput.value;
+
+        const words = countWords(text);
+        const characters = countCharacters(text);
+        const charactersWithoutSpaces = countWithoutSpaces(text);
+        const sentences = countSentences(text);
+        const paragraphs = countParagraphs(text);
+        const lines = countLines(text);
+
+        wordCount.textContent = words.toLocaleString();
+        characterCount.textContent = characters.toLocaleString();
+        noSpaceCount.textContent =
+            charactersWithoutSpaces.toLocaleString();
+
+        sentenceCount.textContent = sentences.toLocaleString();
+        paragraphCount.textContent = paragraphs.toLocaleString();
+        lineCount.textContent = lines.toLocaleString();
+
+        readingTime.textContent = calculateReadingTime(words);
+
+        copyButton.disabled = !text.length;
+        clearButton.disabled = !text.length;
+
+        message.textContent = "";
+    }
+
+    textInput.addEventListener("input", updateStatistics);
+
+    // COPY TEXT
+
+    copyButton.addEventListener("click", async () => {
+        const text = textInput.value;
+
+        if (!text) {
+            message.textContent = "There is no text to copy.";
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(text);
+            message.textContent = "Text copied successfully!";
+            message.style.color = "#18834b";
+
+        } catch (error) {
+            const temporary = document.createElement("textarea");
+            temporary.value = text;
+
+            document.body.appendChild(temporary);
+            temporary.select();
+
+            try {
+                const copied = document.execCommand("copy");
+
+                message.textContent = copied
+                    ? "Text copied successfully!"
+                    : "Copy failed. Please select and copy manually.";
+
+                message.style.color = copied ? "#18834b" : "#c62828";
+
+            } catch {
+                message.textContent =
+                    "Copy failed. Please select and copy manually.";
+
+                message.style.color = "#c62828";
+            }
+
+            temporary.remove();
+        }
+    });
+
+    // CLEAR TEXT
+
+    clearButton.addEventListener("click", () => {
+        textInput.value = "";
+        updateStatistics();
+
+        message.textContent = "Text cleared.";
+        message.style.color = "#7255e8";
+
+        textInput.focus();
+    });
+
+    // INITIAL STATE
+
+    updateStatistics();
+</script>
+
+</body>
+</html>

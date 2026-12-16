@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>HD Image Compressor Online | Aisla</title>
+<meta name="description" content="Compress high-resolution images online with Aisla. Choose 95% quality, resize images up to 2560 pixels and download clear images.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8f8fc;color:#24243a;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #ededf3;padding:17px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#17172f;font-size:26px;font-weight:800;text-decoration:none}
+.logo span{color:#7255e8}
+.back-link{color:#7255e8;text-decoration:none;font-size:14px;font-weight:600}
+.hero{text-align:center;padding:55px 20px 35px}
+.hero h1{font-size:clamp(30px,5vw,45px);color:#17172f;margin-bottom:10px}
+.hero p{color:#77778c;max-width:600px;margin:auto;font-size:14px}
+.container{max-width:900px;margin:0 auto 65px;padding:0 20px}
+.card{background:#fff;border:1px solid #ededf3;border-radius:15px;padding:28px;box-shadow:0 8px 25px rgba(30,20,70,.04)}
+.card h2{font-size:21px;color:#17172f;margin-bottom:8px}
+.description{font-size:13px;color:#77778c;margin-bottom:22px}
+.upload-area{display:block;border:2px dashed #d7cff8;background:#faf9ff;border-radius:12px;padding:40px 15px;text-align:center;cursor:pointer}
+.upload-area:hover,.upload-area.dragging{border-color:#7255e8;background:#f1edff}
+.upload-icon{font-size:43px;margin-bottom:10px}
+.upload-area strong{color:#7255e8}
+.upload-area p{color:#77778c;font-size:13px;margin-top:5px}
+input[type=file]{display:none}
+.settings{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.setting label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+select,input[type=number]{width:100%;padding:12px;border:1px solid #e2e0ea;border-radius:8px;background:#fff;outline:none;font:inherit}
+select:focus,input:focus{border-color:#7255e8}
+.quality-setting{grid-column:1/-1}
+.quality-heading{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+.quality-heading span:last-child{color:#7255e8}
+input[type=range]{width:100%;accent-color:#7255e8;margin:13px 0}
+.range-labels{display:flex;justify-content:space-between;color:#77778c;font-size:11px}
+.preview-section{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.preview-box{border:1px solid #ededf3;padding:13px;border-radius:10px;min-width:0}
+.preview-box h3{font-size:14px;margin-bottom:10px}
+.preview-box img{display:block;width:100%;height:220px;object-fit:contain;background:#f6f6f9;border-radius:7px}
+.preview-box p{font-size:12px;color:#77778c;margin-top:9px;overflow-wrap:anywhere}
+.primary-button,.download-button,.secondary-button{display:block;width:100%;padding:14px 18px;border:0;border-radius:8px;margin-top:20px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;cursor:pointer}
+.primary-button{background:#7255e8;color:#fff}
+.primary-button:hover{background:#5e42cd}
+.primary-button:disabled{opacity:.5;cursor:not-allowed}
+.download-button{background:#17172f;color:#fff}
+.secondary-button{background:#f1edff;color:#7255e8}
+.result-section{margin-top:25px;padding-top:23px;border-top:1px solid #ededf3}
+.result-section[hidden]{display:none}
+.result-section h2{margin-bottom:15px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-box{background:#faf9ff;border:1px solid #ededf3;padding:15px;border-radius:9px}
+.result-box p{font-size:11px;color:#77778c}
+.result-box strong{display:block;font-size:19px;color:#17172f;margin-top:5px;overflow-wrap:anywhere}
+.message{font-size:12px;margin-top:14px;min-height:18px;overflow-wrap:anywhere}
+.error{color:#c62828}.success{color:#18834b}
+.privacy-note{margin-top:20px;padding:14px;border-radius:9px;background:#f1edff;color:#5e42cd;font-size:12px;line-height:1.7}
+footer{padding:25px 20px;background:#fff;border-top:1px solid #ededf3;text-align:center;color:#77778c;font-size:12px}
+@media(max-width:600px){
+header{padding:15px 5%}
+.card{padding:21px 15px}
+.settings,.preview-section{grid-template-columns:1fr}
+.quality-setting{grid-column:auto}
+.preview-box img{height:240px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<a href="index.html" class="logo">Aisla<span>.</span></a>
+<a href="index.html" class="back-link">← All Tools</a>
+</header>
+
+<section class="hero">
+<h1>HD Image Compressor</h1>
+<p>Reduce image file sizes while keeping excellent visual quality. Preview your result before downloading.</p>
+</section>
+
+<main class="container">
+<section class="card">
+
+<h2>Upload Your Image</h2>
+<p class="description">Choose a picture from your device. Your original file remains unchanged.</p>
+
+<label class="upload-area" id="upload-area" for="image-input">
+<div class="upload-icon">🖼️</div>
+<strong>Click to upload an image</strong>
+<p>Or drag and drop your image here</p>
+<p>JPG, JPEG, PNG and WEBP · Maximum 25MB</p>
+</label>
+
+<input type="file" id="image-input" accept="image/jpeg,image/png,image/webp">
+
+<div class="settings">
+<div class="setting">
+<label for="format">Output Format</label>
+<select id="format">
+<option value="image/webp">WEBP — smaller files</option>
+<option value="image/jpeg">JPG — widely compatible</option>
+<option value="image/png">PNG — lossless export</option>
+</select>
+</div>
+
+<div class="setting">
+<label for="max-dimension">Maximum Longest Side</label>
+<select id="max-dimension">
+<option value="1280">1280px</option>
+<option value="1920">1920px</option>
+<option value="2560" selected>2560px — HD</option>
+<option value="3840">3840px — 4K size</option>
+<option value="5000">5000px — maximum</option>
+</select>
+</div>
+
+<div class="setting quality-setting">
+<div class="quality-heading">
+<label for="quality">Image Quality</label>
+<span id="quality-value">95%</span>
+</div>
+<input type="range" id="quality" min="70" max="100" value="95">
+<div class="range-labels">
+<span>Smaller file</span>
+<span>Maximum quality</span>
+</div>
+</div>
+</div>
+
+<button class="primary-button" id="compress-button" disabled>Compress Image</button>
+
+<p class="message" id="message" aria-live="polite">Choose an image to begin.</p>
+
+<section class="result-section" id="result" hidden>
+<h2>Image Quality Comparison</h2>
+
+<div class="preview-section">
+<div class="preview-box">
+<h3>Original Image</h3>
+<img id="original-preview" alt="Original image preview">
+<p id="original-info"></p>
+</div>
+
+<div class="preview-box">
+<h3>Compressed Image</h3>
+<img id="compressed-preview" alt="Compressed image preview">
+<p id="compressed-info"></p>
+</div>
+</div>
+
+<div class="result-grid" style="margin-top:15px">
+<div class="result-box">
+<p>File size difference</p>
+<strong id="saving-result">—</strong>
+</div>
+<div class="result-box">
+<p>Output resolution</p>
+<strong id="resolution-result">—</strong>
+</div>
+</div>
+
+<a class="download-button" id="download-button" href="#">Download HD Image</a>
+<button class="secondary-button" id="reset-button">Choose Another Image</button>
+</section>
+
+<div class="privacy-note">
+🔒 Your image is processed directly in your browser. Aisla does not upload it to its server. A 95% quality setting is a high-quality starting point, not a guarantee that every image will be smaller.
+</div>
+
+</section>
+</main>
+
+<footer>© 2026 Aisla. Free online tools for everyone.</footer>
+
+<script>
+"use strict";
+
+const input = document.getElementById("image-input");
+const uploadArea = document.getElementById("upload-area");
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("quality-value");
+const format = document.getElementById("format");
+const maxDimension = document.getElementById("max-dimension");
+const button = document.getElementById("compress-button");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+let selectedFile = null;
+let originalURL = null;
+let compressedURL = null;
+let compressedBlob = null;
+
+function showMessage(text, type="") {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function sizeText(bytes) {
+    if (bytes < 1024) return bytes + " bytes";
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1)+" KB";
+    return (bytes/1024/1024).toFixed(2)+" MB";
+}
+
+function releaseURL(url) {
+    if (url) URL.revokeObjectURL(url);
+}
+
+quality.addEventListener("input", () => {
+    qualityValue.textContent = quality.value + "%";
+});
+
+function resetResult() {
+    result.hidden = true;
+    releaseURL(compressedURL);
+    compressedURL = null;
+    compressedBlob = null;
+}
+
+async function selectImage(file) {
+    if (!file) return;
+
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+        showMessage("Choose a JPG, PNG or WEBP picture.","error");
+        return;
+    }
+
+    if (file.size > 25*1024*1024) {
+        showMessage("Maximum image file size is 25MB.","error");
+        return;
+    }
+
+    releaseURL(originalURL);
+    resetResult();
+
+    selectedFile = file;
+    originalURL = URL.createObjectURL(file);
+
+    const preview = document.getElementById("original-preview");
+    preview.src = originalURL;
+
+    document.getElementById("original-info").textContent =
+        file.name + " · " + sizeText(file.size);
+
+    button.disabled = false;
+    showMessage("Image selected. Choose your preferred settings.","success");
+}
+
+input.addEventListener("change", () => {
+    selectImage(input.files[0]);
+    input.value = "";
+});
+
+uploadArea.addEventListener("dragover", e => {
+    e.preventDefault();
+    uploadArea.classList.add("dragging");
+});
+
+uploadArea.addEventListener("dragleave", () => {
+    uploadArea.classList.remove("dragging");
+});
+
+uploadArea.addEventListener("drop", e => {
+    e.preventDefault();
+    uploadArea.classList.remove("dragging");
+    selectImage(e.dataTransfer.files[0]);
+});
+
+function loadBitmap(file) {
+    return createImageBitmap(file, {imageOrientation:"from-image"});
+}
+
+function canvasBlob(canvas, type, qualityValue) {
+    return new Promise((resolve,reject) => {
+        canvas.toBlob(blob => {
+            if (!blob) {
+                reject(new Error("Could not create the image."));
+            } else {
+                resolve(blob);
+            }
+        },type,qualityValue);
+    });
+}
+
+button.addEventListener("click", async () => {
+    if (!selectedFile) return;
+
+    button.disabled = true;
+    button.textContent = "Processing image...";
+    showMessage("Preparing your HD image...");
+
+    let bitmap = null;
+
+    try {
+        bitmap = await loadBitmap(selectedFile);
+
+        const originalWidth = bitmap.width;
+        const originalHeight = bitmap.height;
+        const limit = Number(maxDimension.value);
+
+        // Preserve aspect ratio and never enlarge the original.
+        const scale = Math.min(
+            1,
+            limit / Math.max(originalWidth,originalHeight)
+        );
+
+        const width = Math.max(1,Math.round(originalWidth*scale));
+        const height = Math.max(1,Math.round(originalHeight*scale));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d",{alpha:true});
+
+        if (!ctx) throw new Error("Your browser cannot process this image.");
+
+        const outputType = format.value;
+
+        if (outputType === "image/jpeg") {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0,0,width,height);
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(bitmap,0,0,width,height);
+
+        const selectedQuality = Number(quality.value)/100;
+
+        if (outputType === "image/png") {
+            compressedBlob = await canvasBlob(canvas,outputType);
+        } else {
+            compressedBlob = await canvasBlob(
+                canvas,outputType,selectedQuality
+            );
+        }
+
+        if (compressedBlob.type !== outputType) {
+            throw new Error("This output format is not supported by your browser. Try JPG or WEBP.");
+        }
+
+        releaseURL(compressedURL);
+        compressedURL = URL.createObjectURL(compressedBlob);
+
+        document.getElementById("compressed-preview").src = compressedURL;
+
+        const extension = outputType === "image/webp" ? "webp" :
+                          outputType === "image/png" ? "png" : "jpg";
+
+        const baseName = selectedFile.name.replace(/\.[^.]+$/,"");
+        const download = document.getElementById("download-button");
+
+        download.href = compressedURL;
+        download.download = baseName + "-aisla-hd." + extension;
+
+        document.getElementById("compressed-info").textContent =
+            sizeText(compressedBlob.size);
+
+        document.getElementById("original-info").textContent =
+            originalWidth+" × "+originalHeight+" pixels · "+
+            sizeText(selectedFile.size);
+
+        document.getElementById("resolution-result").textContent =
+            width+" × "+height;
+
+        const difference = selectedFile.size-compressedBlob.size;
+
+        if (difference > 0) {
+            const percent = difference/selectedFile.size*100;
+            document.getElementById("saving-result").textContent =
+                percent.toFixed(1)+"% smaller";
+        } else if (difference < 0) {
+            document.getElementById("saving-result").textContent =
+                "File grew "+Math.abs(difference/selectedFile.size*100).toFixed(1)+"%";
+        } else {
+            document.getElementById("saving-result").textContent = "Same size";
+        }
+
+        result.hidden = false;
+
+        showMessage(
+            "Your image is ready. Compare the previews before downloading.",
+            "success"
+        );
+
+        canvas.width = 0;
+        canvas.height = 0;
+
+    } catch(error) {
+        console.error(error);
+        showMessage(error.message || "Image processing failed.","error");
+    } finally {
+        if (bitmap && bitmap.close) bitmap.close();
+        button.disabled = false;
+        button.textContent = "Compress Image";
+    }
+});
+
+document.getElementById("reset-button").addEventListener("click",() => {
+    releaseURL(originalURL);
+    originalURL = null;
+    resetResult();
+    selectedFile = null;
+    document.getElementById("original-preview").removeAttribute("src");
+    document.getElementById("compressed-preview").removeAttribute("src");
+    button.disabled = true;
+    showMessage("Choose another image to get started.");
+    window.scrollTo({top:0,behavior:"smooth"});
+});
+
+window.addEventListener("beforeunload",() => {
+    releaseURL(originalURL);
+    releaseURL(compressedURL);
+});
+</script>
+</body>
+</html>

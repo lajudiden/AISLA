@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Free PDF Converter Online | Aisla</title>
+    <meta name="description" content="Convert images and text into PDF files for free with Aisla. Fast, simple and private PDF conversion online.">
+    <meta name="robots" content="index, follow">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8fc;
+            color: #24243a;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #ededf3;
+            padding: 17px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #17172f;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #7255e8;
+        }
+
+        .back-link {
+            color: #7255e8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            color: #17172f;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #77778c;
+            max-width: 550px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .converter {
+            max-width: 850px;
+            margin: 0 auto 65px;
+            padding: 0 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #e6e3f0;
+            background: white;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #55556a;
+        }
+
+        .tab.active {
+            background: #7255e8;
+            border-color: #7255e8;
+            color: white;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #ededf3;
+            border-radius: 15px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(30, 20, 70, 0.04);
+        }
+
+        .panel[hidden] {
+            display: none;
+        }
+
+        .panel h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+            color: #17172f;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #77778c;
+            margin-bottom: 22px;
+        }
+
+        .upload-area {
+            border: 2px dashed #d7cff8;
+            background: #faf9ff;
+            border-radius: 12px;
+            padding: 35px 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .upload-area .upload-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .upload-area p {
+            color: #55556a;
+            font-size: 14px;
+        }
+
+        .upload-area strong {
+            color: #7255e8;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e2e0ea;
+            border-radius: 8px;
+            outline: none;
+            font: inherit;
+            margin-top: 9px;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #7255e8;
+        }
+
+        textarea {
+            min-height: 190px;
+            resize: vertical;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 18px;
+        }
+
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px;
+            border: 1px solid #ededf3;
+            border-radius: 8px;
+            margin-top: 8px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .file-item button {
+            border: none;
+            background: #fff0f0;
+            color: #d33;
+            padding: 7px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            background: #7255e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: #5e42cd;
+        }
+
+        .primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #55556a;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            color: #c62828;
+        }
+
+        .message.success {
+            color: #18834b;
+        }
+
+        .privacy-note {
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 8px;
+            background: #f1edff;
+            color: #5e42cd;
+            font-size: 12px;
+        }
+
+        footer {
+            padding: 25px 20px;
+            background: white;
+            border-top: 1px solid #ededf3;
+            text-align: center;
+            color: #77778c;
+            font-size: 12px;
+        }
+
+        @media(max-width: 550px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .panel {
+                padding: 20px 15px;
+            }
+
+            .tabs {
+                gap: 6px;
+            }
+
+            .tab {
+                padding: 12px 6px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Aisla<span>.</span></a>
+    <a href="index.html" class="back-link">← All Tools</a>
+</header>
+
+<section class="hero">
+    <h1>PDF Converter</h1>
+    <p>
+        Turn your images and text into downloadable PDF
+        documents. Simple, fast and free.
+    </p>
+</section>
+
+<main class="converter">
+
+    <div class="tabs">
+        <button class="tab active" id="image-tab">
+            Image to PDF
+        </button>
+
+        <button class="tab" id="text-tab">
+            Text to PDF
+        </button>
+    </div>
+
+    <!-- IMAGE TO PDF -->
+
+    <section class="panel" id="image-panel">
+
+        <h2>Convert Images to PDF</h2>
+
+        <p class="description">
+            Select one or more images and combine them
+            into a single PDF document.
+        </p>
+
+        <label class="upload-area" for="image-input">
+            <div class="upload-icon">🖼️</div>
+            <p><strong>Choose images</strong> from your device</p>
+            <p>JPG, JPEG, PNG and WEBP supported</p>
+            <input type="file"
+                id="image-input"
+                accept="image/jpeg,image/png,image/webp"
+                multiple>
+        </label>
+
+        <div class="file-list" id="image-list"></div>
+
+        <label for="page-size">PDF Page Size</label>
+
+        <select id="page-size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+        </select>
+
+        <label for="orientation">Page Orientation</label>
+
+        <select id="orientation">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+        </select>
+
+        <button class="primary-button" id="convert-images">
+            Convert Images to PDF
+        </button>
+
+        <p class="message" id="image-message" aria-live="polite"></p>
+
+    </section>
+
+    <!-- TEXT TO PDF -->
+
+    <section class="panel" id="text-panel" hidden>
+
+        <h2>Convert Text to PDF</h2>
+
+        <p class="description">
+            Type or paste your text and download it
+            as a PDF document.
+        </p>
+
+        <label for="document-title">Document Title</label>
+
+        <input type="text"
+            id="document-title"
+            maxlength="100"
+            placeholder="My Document">
+
+        <label for="document-text">Your Text</label>
+
+        <textarea id="document-text"
+            placeholder="Type or paste your text here..."></textarea>
+
+        <button class="primary-button" id="convert-text">
+            Download PDF
+        </button>
+
+        <p class="message" id="text-message" aria-live="polite"></p>
+
+    </section>
+
+    <div class="privacy-note">
+        🔒 Your selected files are processed inside your browser.
+        They are not uploaded to Aisla's server.
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Aisla. Free online tools for everyone.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    const imageTab = document.getElementById("image-tab");
+    const textTab = document.getElementById("text-tab");
+
+    const imagePanel = document.getElementById("image-panel");
+    const textPanel = document.getElementById("text-panel");
+
+    const imageInput = document.getElementById("image-input");
+    const imageList = document.getElementById("image-list");
+    const imageMessage = document.getElementById("image-message");
+    const textMessage = document.getElementById("text-message");
+
+    let selectedImages = [];
+
+    // SWITCH TABS
+
+    function switchTab(tab) {
+        const showImages = tab === "images";
+
+        imagePanel.hidden = !showImages;
+        textPanel.hidden = showImages;
+
+        imageTab.classList.toggle("active", showImages);
+        textTab.classList.toggle("active", !showImages);
+    }
+
+    imageTab.addEventListener("click", () => switchTab("images"));
+    textTab.addEventListener("click", () => switchTab("text"));
+
+    // SHOW MESSAGES
+
+    function showMessage(element, message, type = "") {
+        element.textContent = message;
+        element.className = "message " + type;
+    }
+
+    // SELECT IMAGES
+
+    imageInput.addEventListener("change", () => {
+        const files = Array.from(imageInput.files || []);
+
+        const invalid = files.filter(file =>
+            !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+        );
+
+        if (invalid.length) {
+            showMessage(
+                imageMessage,
+                "Some files are not supported. Choose JPG, PNG or WEBP images.",
+                "error"
+            );
+        } else {
+            showMessage(imageMessage, "");
+        }
+
+        const validFiles = files.filter(file =>
+            ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+        );
+
+        const oversized = validFiles.some(file =>
+            file.size > 20 * 1024 * 1024
+        );
+
+        if (oversized) {
+            showMessage(
+                imageMessage,
+                "Each image must be 20MB or smaller.",
+                "error"
+            );
+            return;
+        }
+
+        if (selectedImages.length + validFiles.length > 30) {
+            showMessage(
+                imageMessage,
+                "You can select up to 30 images per PDF.",
+                "error"
+            );
+            return;
+        }
+
+        selectedImages.push(...validFiles);
+
+        imageInput.value = "";
+        renderImageList();
+    });
+
+    function renderImageList() {
+        imageList.replaceChildren();
+
+        selectedImages.forEach((file, index) => {
+            const item = document.createElement("div");
+            item.className = "file-item";
+
+            const name = document.createElement("span");
+            name.textContent =
+                file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => {
+                selectedImages.splice(index, 1);
+                renderImageList();
+            });
+
+            item.append(name, remove);
+            imageList.appendChild(item);
+        });
+    }
+
+    // READ IMAGE FILE
+
+    function readImage(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                const image = new Image();
+
+                image.onload = () => resolve(image);
+                image.onerror = () => reject(
+                    new Error("Could not read image: " + file.name)
+                );
+
+                image.src = reader.result;
+            };
+
+            reader.onerror = () => reject(
+                new Error("Could not load image: " + file.name)
+            );
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // IMAGE TO PDF
+
+    document.getElementById("convert-images").addEventListener("click", async () => {
+        const button = document.getElementById("convert-images");
+
+        if (!selectedImages.length) {
+            showMessage(imageMessage, "Please select at least one image.", "error");
+            return;
+        }
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            showMessage(
+                imageMessage,
+                "PDF library could not load. Check your internet connection and refresh.",
+                "error"
+            );
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Creating PDF...";
+
+        try {
+            const { jsPDF } = window.jspdf;
+
+            const size = document.getElementById("page-size").value;
+            const orientation = document.getElementById("orientation").value;
+
+            const pdf = new jsPDF({
+                orientation,
+                unit: "mm",
+                format: size
+            });
+
+            for (let i = 0; i < selectedImages.length; i++) {
+                showMessage(
+                    imageMessage,
+                    "Processing image " + (i + 1) + " of " + selectedImages.length + "..."
+                );
+
+                const image = await readImage(selectedImages[i]);
+
+                if (i > 0) pdf.addPage();
+
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+
+                const margin = 10;
+
+                const maxWidth = pageWidth - margin * 2;
+                const maxHeight = pageHeight - margin * 2;
+
+                const ratio = Math.min(
+                    maxWidth / image.width,
+                    maxHeight / image.height
+                );
+
+                const width = image.width * ratio;
+                const height = image.height * ratio;
+
+                const x = (pageWidth - width) / 2;
+                const y = (pageHeight - height) / 2;
+
+                const canvas = document.createElement("canvas");
+                canvas.width = image.width;
+                canvas.height = image.height;
+
+                const context = canvas.getContext("2d");
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(image, 0, 0);
+
+                const imageData = canvas.toDataURL("image/jpeg", 0.92);
+
+                pdf.addImage(imageData, "JPEG", x, y, width, height);
+            }
+
+            pdf.save("aisla-images.pdf");
+
+            showMessage(
+                imageMessage,
+                "Your PDF has been created and downloaded successfully!",
+                "success"
+            );
+
+        } catch (error) {
+            console.error(error);
+            showMessage(
+                imageMessage,
+                error.message || "Could not create your PDF.",
+                "error"
+            );
+        } finally {
+            button.disabled = false;
+            button.textContent = "Convert Images to PDF";
+        }
+    });
+
+    // TEXT TO PDF
+
+    document.getElementById("convert-text").addEventListener("click", () => {
+        const button = document.getElementById("convert-text");
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            showMessage(
+                textMessage,
+                "PDF library could not load. Check your internet connection and refresh.",
+                "error"
+            );
+            return;
+        }
+
+        const title =
+            document.getElementById("document-title").value.trim() || "My Document";
+
+        const text =
+            document.getElementById("document-text").value.trim();
+
+        if (!text) {
+            showMessage(textMessage, "Please enter some text first.", "error");
+            return;
+        }
+
+        button.disabled = true;
+
+        try {
+            const { jsPDF } = window.jspdf;
+
+            const pdf = new jsPDF({
+                orientation: "portrait",
+                unit: "mm",
+                format: "a4"
+            });
+
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+
+            const margin = 18;
+            const contentWidth = pageWidth - margin * 2;
+
+            pdf.setFont("helvetica", "bold");
+            pdf.setFontSize(19);
+            pdf.text(title, margin, 22);
+
+            pdf.setFont("helvetica", "normal");
+            pdf.setFontSize(11);
+
+            const lines = pdf.splitTextToSize(text, contentWidth);
+
+            let y = 34;
+            const lineHeight = 6;
+
+            lines.forEach(line => {
+                if (y > pageHeight - margin) {
+                    pdf.addPage();
+                    y = margin;
+                }
+
+                pdf.text(line, margin, y);
+                y += lineHeight;
+            });
+
+            pdf.save("aisla-document.pdf");
+
+            showMessage(
+                textMessage,
+                "Your PDF document has been downloaded successfully!",
+                "success"
+            );
+
+        } catch (error) {
+            console.error(error);
+            showMessage(
+                textMessage,
+                "Something went wrong while creating the PDF.",
+                "error"
+            );
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>

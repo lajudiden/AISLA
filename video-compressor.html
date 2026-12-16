@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>HD Video Compressor Online | Aisla</title>
+<meta name="description" content="Compress videos with Aisla in high quality. Prepare 1080p WhatsApp HD videos and videos up to 1440p with a private browser-based compressor.">
+<meta name="robots" content="index, follow">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f8f8fc;color:#24243a;line-height:1.6}
+header{padding:17px 7%;background:#fff;border-bottom:1px solid #ededf3;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#17172f;font-size:26px;font-weight:800;text-decoration:none}
+.logo span{color:#7255e8}
+.back-link{color:#7255e8;text-decoration:none;font-size:14px;font-weight:600}
+.hero{text-align:center;padding:55px 20px 35px}
+.hero h1{color:#17172f;font-size:clamp(30px,5vw,45px);margin-bottom:10px}
+.hero p{color:#77778c;max-width:620px;margin:auto;font-size:14px}
+.container{max-width:950px;padding:0 20px;margin:0 auto 65px}
+.card{background:#fff;border:1px solid #ededf3;border-radius:15px;padding:28px;box-shadow:0 8px 25px rgba(30,20,70,.04)}
+.card h2{font-size:21px;color:#17172f;margin-bottom:8px}
+.description{font-size:13px;color:#77778c;margin-bottom:22px}
+.upload-area{display:block;border:2px dashed #d7cff8;background:#faf9ff;border-radius:12px;padding:40px 15px;text-align:center;cursor:pointer}
+.upload-area:hover,.upload-area.dragging{background:#f1edff;border-color:#7255e8}
+.upload-icon{font-size:43px;margin-bottom:10px}
+.upload-area strong{color:#7255e8}
+.upload-area p{font-size:13px;color:#77778c;margin-top:5px}
+input[type=file]{display:none}
+.video-preview{margin-top:22px;background:#faf9ff;border:1px solid #ededf3;border-radius:11px;padding:15px}
+.video-preview[hidden],.result-section[hidden],.progress-section[hidden]{display:none}
+.video-preview video,.result-video video{width:100%;max-height:370px;background:#111;border-radius:8px;object-fit:contain}
+.video-preview p{font-size:12px;color:#77778c;margin-top:9px;overflow-wrap:anywhere}
+.settings{margin-top:28px}
+.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.preset{border:1px solid #e5e2ed;border-radius:10px;padding:16px 12px;background:white;cursor:pointer;display:block}
+.preset.active{border:2px solid #7255e8;background:#faf9ff;padding:15px 11px}
+.preset input{accent-color:#7255e8;margin-right:5px}
+.preset strong{display:block;font-size:13px;margin-top:9px;color:#17172f}
+.preset small{display:block;color:#77778c;font-size:11px;margin-top:5px;line-height:1.5}
+.quality-setting{margin-top:23px}
+.quality-heading{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700}
+.quality-heading span:last-child{color:#7255e8}
+.quality-setting input{width:100%;accent-color:#7255e8;margin:13px 0}
+.range-labels{display:flex;justify-content:space-between;color:#77778c;font-size:11px}
+.primary-button,.download-button,.secondary-button{display:block;width:100%;padding:14px 18px;border:0;border-radius:8px;margin-top:19px;font-weight:700;font-size:13px;text-align:center;text-decoration:none;cursor:pointer}
+.primary-button{background:#7255e8;color:#fff}
+.primary-button:hover{background:#5e42cd}
+.primary-button:disabled{opacity:.5;cursor:not-allowed}
+.download-button{background:#17172f;color:#fff}
+.secondary-button{background:#f1edff;color:#7255e8}
+.progress-section{margin-top:23px;padding:18px;background:#faf9ff;border:1px solid #ededf3;border-radius:10px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:12px}
+.progress-track{height:9px;background:#e5e2ed;border-radius:20px;overflow:hidden}
+.progress-fill{width:0%;height:100%;background:#7255e8;border-radius:20px;transition:width .3s}
+.progress-note{font-size:11px;color:#77778c;margin-top:10px}
+.result-section{margin-top:28px;padding-top:25px;border-top:1px solid #ededf3}
+.result-section h2{margin-bottom:15px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-box{padding:17px;background:#faf9ff;border:1px solid #ededf3;border-radius:10px}
+.result-box p{color:#77778c;font-size:12px}
+.result-box strong{display:block;font-size:20px;color:#17172f;margin-top:6px;overflow-wrap:anywhere}
+.result-video{margin-top:22px}
+.message{font-size:12px;margin-top:14px;min-height:18px;overflow-wrap:anywhere}
+.error{color:#c62828}.success{color:#18834b}
+.privacy-note,.warning-note{margin-top:17px;padding:14px;border-radius:9px;font-size:12px;line-height:1.7}
+.privacy-note{background:#f1edff;color:#5e42cd}
+.warning-note{background:#fff8e9;color:#805b1c}
+footer{padding:25px 20px;background:#fff;border-top:1px solid #ededf3;text-align:center;color:#77778c;font-size:12px}
+@media(max-width:700px){
+header{padding:15px 5%}
+.card{padding:21px 15px}
+.preset-grid{grid-template-columns:1fr}
+.preset{padding:14px}
+.preset.active{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">Aisla<span>.</span></a>
+<a href="index.html" class="back-link">← All Tools</a>
+</header>
+
+<section class="hero">
+<h1>HD Video Compressor</h1>
+<p>Prepare clear, high-quality videos for sharing. Choose your resolution, preview the result and download your MP4.</p>
+</section>
+
+<main class="container">
+<section class="card">
+
+<h2>Upload Your Video</h2>
+<p class="description">Choose a video from your device. Your original file will remain unchanged.</p>
+
+<label class="upload-area" id="upload-area" for="video-input">
+<div class="upload-icon">🎬</div>
+<strong>Choose a video</strong>
+<p>Or drag and drop your video here</p>
+<p>MP4, MOV, WEBM and other supported formats</p>
+<p>Maximum 100MB · Maximum 5 minutes</p>
+</label>
+
+<input type="file" id="video-input" accept="video/*">
+
+<div class="video-preview" id="original-section" hidden>
+<video id="original-video" controls playsinline></video>
+<p id="original-info"></p>
+</div>
+
+<div class="settings">
+<h2>Choose Your Quality</h2>
+
+<div class="preset-grid">
+<label class="preset active" data-preset="whatsapp">
+<input type="radio" name="preset" value="whatsapp" checked>
+<strong>WhatsApp HD</strong>
+<small>Up to 1080p. Balanced image detail and manageable file size.</small>
+</label>
+
+<label class="preset" data-preset="high">
+<input type="radio" name="preset" value="high">
+<strong>Ultra HD</strong>
+<small>Up to 2560px on the longest side. Up to 1440p for 16:9 video.</small>
+</label>
+
+<label class="preset" data-preset="small">
+<input type="radio" name="preset" value="small">
+<strong>Small Size</strong>
+<small>Up to 720p. Prioritises a smaller file.</small>
+</label>
+</div>
+
+<div class="quality-setting">
+<div class="quality-heading">
+<label for="quality">Encoding Quality</label>
+<span id="quality-value">CRF 20 — High quality</span>
+</div>
+
+<input type="range" id="quality" min="16" max="30" value="20">
+
+<div class="range-labels">
+<span>Higher quality · Larger file</span>
+<span>Smaller file · Less detail</span>
+</div>
+</div>
+</div>
+
+<button class="primary-button" id="compress-button" disabled>Compress Video</button>
+
+<p class="message" id="message" aria-live="polite">Choose a video to begin.</p>
+
+<div class="progress-section" id="progress-section" hidden>
+<div class="progress-top">
+<span id="progress-label">Preparing...</span>
+<span id="progress-percent">0%</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+<p class="progress-note" id="progress-note">Keep this page open while your video is processing.</p>
+</div>
+
+<section class="result-section" id="result-section" hidden>
+<h2>Your Compressed Video</h2>
+
+<div class="result-grid">
+<div class="result-box">
+<p>Original file size</p>
+<strong id="before-size">—</strong>
+</div>
+<div class="result-box">
+<p>Compressed file size</p>
+<strong id="after-size">—</strong>
+</div>
+<div class="result-box">
+<p>Size difference</p>
+<strong id="saved-percent">—</strong>
+</div>
+<div class="result-box">
+<p>Output resolution</p>
+<strong id="after-resolution">—</strong>
+</div>
+</div>
+
+<div class="result-video">
+<video id="compressed-video" controls playsinline></video>
+</div>
+
+<p class="description" id="result-note" style="margin-top:12px"></p>
+
+<a class="download-button" id="download-button" href="#">Download High-Quality MP4</a>
+<button class="secondary-button" id="reset-button">Compress Another Video</button>
+</section>
+
+<div class="privacy-note">
+🔒 Videos are processed in your browser. Aisla does not upload your video to its server. Your device does the encoding work.
+</div>
+
+<div class="warning-note">
+<strong>WhatsApp reminder:</strong> The compressor prepares a compatible MP4, but WhatsApp may still compress it when sent as a normal video. Sending as a document is the better choice when retaining the compressed file's exact quality is important. High-resolution encoding may take time and memory.
+</div>
+
+</section>
+</main>
+
+<footer>© 2026 Aisla. Free online tools for everyone.</footer>
+
+<script type="module">
+import { FFmpeg } from "./vendor/ffmpeg/index.js";
+import { toBlobURL } from "./vendor/util/index.js";
+
+const CORE_BASE = "./vendor/core";
+
+const input = document.getElementById("video-input");
+const uploadArea = document.getElementById("upload-area");
+const originalSection = document.getElementById("original-section");
+const originalVideo = document.getElementById("original-video");
+const originalInfo = document.getElementById("original-info");
+const compressButton = document.getElementById("compress-button");
+const qualityInput = document.getElementById("quality");
+const qualityValue = document.getElementById("quality-value");
+const message = document.getElementById("message");
+const progressSection = document.getElementById("progress-section");
+const progressFill = document.getElementById("progress-fill");
+const progressLabel = document.getElementById("progress-label");
+const progressPercent = document.getElementById("progress-percent");
+const resultSection = document.getElementById("result-section");
+const compressedVideo = document.getElementById("compressed-video");
+const downloadButton = document.getElementById("download-button");
+
+let ffmpeg = null;
+let engineLoaded = false;
+let selectedFile = null;
+let originalURL = null;
+let compressedURL = null;
+let isProcessing = false;
+let videoMetadata = null;
+
+const presets = {
+    whatsapp: {
+        maxDimension: 1920,
+        defaultCRF: 20,
+        audioBitrate: "128k",
+        name: "WhatsApp HD"
+    },
+    high: {
+        maxDimension: 2560,
+        defaultCRF: 18,
+        audioBitrate: "192k",
+        name: "Ultra HD"
+    },
+    small: {
+        maxDimension: 1280,
+        defaultCRF: 27,
+        audioBitrate: "96k",
+        name: "Small Size"
+    }
+};
+
+function showMessage(text,type="") {
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " bytes";
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1)+" KB";
+    return (bytes/1024/1024).toFixed(2)+" MB";
+}
+
+function formatDuration(seconds) {
+    const minutes = Math.floor(seconds/60);
+    const remaining = Math.floor(seconds%60);
+    return minutes+"m "+remaining+"s";
+}
+
+function releaseURL(url) {
+    if (url) URL.revokeObjectURL(url);
+}
+
+function setProgress(value,label) {
+    const safe = Math.max(0,Math.min(100,value));
+    progressFill.style.width = safe+"%";
+    progressPercent.textContent = Math.round(safe)+"%";
+    progressLabel.textContent = label;
+}
+
+function resetResult() {
+    resultSection.hidden = true;
+    compressedVideo.pause();
+    compressedVideo.removeAttribute("src");
+    compressedVideo.load();
+    releaseURL(compressedURL);
+    compressedURL = null;
+    downloadButton.removeAttribute("href");
+}
+
+function getPresetName() {
+    return document.querySelector('input[name="preset"]:checked').value;
+}
+
+function updateQualityLabel() {
+    const crf = Number(qualityInput.value);
+    qualityValue.textContent = "CRF "+crf+
+        (crf <= 19 ? " — Very high detail" :
+         crf <= 23 ? " — High quality" :
+         crf <= 27 ? " — Balanced" : " — Smaller file");
+}
+
+function selectPreset(name) {
+    const preset = presets[name];
+
+    document.querySelectorAll(".preset").forEach(card => {
+        card.classList.toggle(
+            "active",
+            card.dataset.preset === name
+        );
+    });
+
+    qualityInput.value = preset.defaultCRF;
+    updateQualityLabel();
+    resetResult();
+    showMessage(preset.name+" preset selected.");
+}
+
+document.querySelectorAll(".preset input").forEach(radio => {
+    radio.addEventListener("change",() => selectPreset(radio.value));
+});
+
+qualityInput.addEventListener("input",() => {
+    updateQualityLabel();
+    resetResult();
+});
+
+updateQualityLabel();
+
+// ------------------------------------------------
+// VIDEO INFORMATION
+// ------------------------------------------------
+
+function getMetadata(url) {
+    return new Promise((resolve,reject) => {
+        const video = document.createElement("video");
+        video.preload = "metadata";
+
+        video.onloadedmetadata = () => {
+            const result = {
+                duration:video.duration,
+                width:video.videoWidth,
+                height:video.videoHeight
+            };
+
+            video.removeAttribute("src");
+            video.load();
+            resolve(result);
+        };
+
+        video.onerror = () => {
+            video.removeAttribute("src");
+            video.load();
+            reject(new Error("This video could not be read by your browser."));
+        };
+
+        video.src = url;
+    });
+}
+
+// ------------------------------------------------
+// VIDEO SELECTION
+// ------------------------------------------------
+
+async function selectVideo(file) {
+    if (isProcessing || !file) return;
+
+    resetResult();
+
+    if (!file.type.startsWith("video/")) {
+        showMessage("Please select a valid video file.","error");
+        return;
+    }
+
+    if (file.size > 100*1024*1024) {
+        showMessage("Maximum video file size is 100MB.","error");
+        return;
+    }
+
+    releaseURL(originalURL);
+    originalURL = URL.createObjectURL(file);
+    selectedFile = file;
+    videoMetadata = null;
+
+    originalVideo.src = originalURL;
+    originalSection.hidden = false;
+    compressButton.disabled = true;
+
+    showMessage("Reading your video's information...");
+
+    try {
+        videoMetadata = await getMetadata(originalURL);
+
+        if (!Number.isFinite(videoMetadata.duration) ||
+            videoMetadata.duration <= 0) {
+            throw new Error("Could not read video duration.");
+        }
+
+        if (videoMetadata.duration > 300) {
+            selectedFile = null;
+            originalSection.hidden = true;
+            showMessage("Videos must be 5 minutes or shorter in this version.","error");
+            return;
+        }
+
+        originalInfo.textContent =
+            file.name+" · "+formatSize(file.size)+" · "+
+            videoMetadata.width+" × "+videoMetadata.height+" · "+
+            formatDuration(videoMetadata.duration);
+
+        compressButton.disabled = false;
+
+        showMessage("Video ready. Choose your quality preset.","success");
+
+    } catch(error) {
+        console.error(error);
+        selectedFile = null;
+        originalSection.hidden = true;
+        showMessage(error.message,"error");
+    }
+}
+
+input.addEventListener("change",() => {
+    selectVideo(input.files[0]);
+    input.value = "";
+});
+
+uploadArea.addEventListener("dragover",event => {
+    event.preventDefault();
+    uploadArea.classList.add("dragging");
+});
+
+uploadArea.addEventListener("dragleave",() => {
+    uploadArea.classList.remove("dragging");
+});
+
+uploadArea.addEventListener("drop",event => {
+    event.preventDefault();
+    uploadArea.classList.remove("dragging");
+    selectVideo(event.dataTransfer.files[0]);
+});
+
+// ------------------------------------------------
+// FFMPEG ENGINE
+// ------------------------------------------------
+
+async function loadEngine() {
+    if (engineLoaded) return;
+
+    showMessage("Loading Aisla's video compression engine. The first download is large.");
+    progressSection.hidden = false;
+    setProgress(3,"Loading compression engine...");
+
+    ffmpeg = new FFmpeg();
+
+    ffmpeg.on("log",({message:logMessage}) => {
+        console.log("[Aisla video engine]",logMessage);
+    });
+
+    ffmpeg.on("progress",({progress}) => {
+        if (isProcessing && Number.isFinite(progress)) {
+            const percent = Math.max(8,Math.min(94,progress*100));
+            setProgress(percent,"Encoding high-quality MP4...");
+        }
+    });
+
+    const baseURL = new URL(CORE_BASE,window.location.href).href;
+
+    await ffmpeg.load({
+        coreURL:await toBlobURL(
+            baseURL+"/ffmpeg-core.js",
+            "text/javascript"
+        ),
+        wasmURL:await toBlobURL(
+            baseURL+"/ffmpeg-core.wasm",
+            "application/wasm"
+        )
+    });
+
+    engineLoaded = true;
+    setProgress(8,"Compression engine ready.");
+}
+
+// ------------------------------------------------
+// VIDEO COMPRESSION
+// ------------------------------------------------
+
+function safeExtension(file) {
+    const extension = (file.name.split(".").pop()||"mp4")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g,"");
+
+    const allowed = [
+        "mp4","mov","m4v","webm","mkv","avi","3gp"
+    ];
+
+    return allowed.includes(extension) ? extension : "mp4";
+}
+
+compressButton.addEventListener("click",async () => {
+    if (!selectedFile || isProcessing) return;
+
+    isProcessing = true;
+    compressButton.disabled = true;
+    compressButton.textContent = "Compressing...";
+    resetResult();
+
+    progressSection.hidden = false;
+    setProgress(1,"Starting...");
+
+    const presetName = getPresetName();
+    const settings = presets[presetName];
+    const crf = Number(qualityInput.value);
+    const inputName = "aisla-input."+safeExtension(selectedFile);
+    const outputName = "aisla-hd-output.mp4";
+
+    let inputWritten = false;
+
+    try {
+        await loadEngine();
+
+        setProgress(10,"Reading your original video...");
+
+        const fileData = new Uint8Array(
+            await selectedFile.arrayBuffer()
+        );
+
+        await ffmpeg.writeFile(inputName,fileData);
+        inputWritten = true;
+
+        // Fit the video inside a square resolution boundary.
+        // Preserve aspect ratio and never enlarge the source.
+        const limit = settings.maxDimension;
+
+        const scaleFilter =
+            "scale=w='min("+limit+",iw)':"+
+            "h='min("+limit+",ih)':"+
+            "force_original_aspect_ratio=decrease:"+
+            "force_divisible_by=2";
+
+        const args = [
+            "-i",inputName,
+            "-map","0:v:0",
+            "-map","0:a?",
+            "-vf",scaleFilter,
+            "-c:v","libx264",
+            "-preset","veryfast",
+            "-crf",String(crf),
+            "-pix_fmt","yuv420p",
+            "-c:a","aac",
+            "-b:a",settings.audioBitrate,
+            "-movflags","+faststart",
+            "-max_muxing_queue_size","1024",
+            "-y",outputName
+        ];
+
+        setProgress(12,"Encoding your video...");
+        showMessage(
+            "High-quality video encoding is running. Processing time depends on your video and device."
+        );
+
+        await ffmpeg.exec(args);
+
+        setProgress(95,"Preparing your MP4 download...");
+
+        const outputData = await ffmpeg.readFile(outputName);
+
+        const blob = new Blob([outputData],{
+            type:"video/mp4"
+        });
+
+        if (!blob.size) {
+            throw new Error("The compressed file is empty.");
+        }
+
+        releaseURL(compressedURL);
+        compressedURL = URL.createObjectURL(blob);
+
+        compressedVideo.src = compressedURL;
+
+        const download = document.getElementById("download-button");
+        download.href = compressedURL;
+        download.download = "aisla-hd-compressed.mp4";
+
+        document.getElementById("before-size").textContent =
+            formatSize(selectedFile.size);
+
+        document.getElementById("after-size").textContent =
+            formatSize(blob.size);
+
+        const difference = selectedFile.size-blob.size;
+
+        if (difference>0) {
+            const savings = (difference/selectedFile.size*100).toFixed(1);
+            document.getElementById("saved-percent").textContent =
+                savings+"% smaller";
+        } else if (difference<0) {
+            document.getElementById("saved-percent").textContent =
+                "File grew "+
+                Math.abs(difference/selectedFile.size*100).toFixed(1)+"%";
+        } else {
+            document.getElementById("saved-percent").textContent =
+                "Same size";
+        }
+
+        let outputResolution = "MP4 ready";
+
+        try {
+            const meta = await getMetadata(compressedURL);
+            outputResolution = meta.width+" × "+meta.height;
+        } catch(error) {
+            console.warn("Output metadata unavailable",error);
+        }
+
+        document.getElementById("after-resolution").textContent =
+            outputResolution;
+
+        document.getElementById("result-note").textContent =
+            settings.name+" preset · CRF "+crf+
+            ". Original resolution was "+
+            videoMetadata.width+" × "+videoMetadata.height+
+            ". The source video was not enlarged.";
+
+        resultSection.hidden = false;
+
+        setProgress(100,"Compression complete.");
+
+        showMessage(
+            "Your compressed MP4 is ready. Preview it before downloading.",
+            "success"
+        );
+
+        try {
+            await ffmpeg.deleteFile(outputName);
+        } catch(error) {
+            console.warn("Temporary output cleanup failed",error);
+        }
+
+    } catch(error) {
+        console.error(error);
+
+        showMessage(
+            error.message||
+            "Compression failed. Try a shorter or smaller video.",
+            "error"
+        );
+
+        setProgress(0,"Compression failed.");
+
+    } finally {
+        if (inputWritten && ffmpeg) {
+            try {
+                await ffmpeg.deleteFile(inputName);
+            } catch(error) {
+                console.warn("Temporary input cleanup failed",error);
+            }
+        }
+
+        isProcessing = false;
+        compressButton.disabled = !selectedFile;
+        compressButton.textContent = "Compress Video";
+    }
+});
+
+// ------------------------------------------------
+// RESET
+// ------------------------------------------------
+
+document.getElementById("reset-button").addEventListener("click",() => {
+    if (isProcessing) return;
+
+    resetResult();
+
+    originalVideo.pause();
+    originalVideo.removeAttribute("src");
+    originalVideo.load();
+
+    releaseURL(originalURL);
+    originalURL = null;
+    selectedFile = null;
+    videoMetadata = null;
+
+    originalSection.hidden = true;
+    progressSection.hidden = true;
+    compressButton.disabled = true;
+
+    showMessage("Choose another video to compress.");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+});
+
+window.addEventListener("beforeunload",() => {
+    releaseURL(originalURL);
+    releaseURL(compressedURL);
+});
+</script>
+</body>
+</html>
