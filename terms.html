@@ -8,14 +8,32 @@
 
     <title>Terms & Conditions | Aisla</title>
 
-    <meta name="description" content="Read the Terms and Conditions for using Aisla's free online tools, including PDF conversion, image compression, video compression and password generation.">
+    <meta name="description" content="Read Aisla's Terms and Conditions covering the use of our free online tools, file processing, password generation, advertising and website services.">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://aisla-blue.vercel.app/terms.html">
+
+    <meta property="og:title" content="Terms & Conditions | Aisla">
+    <meta property="og:description" content="The terms that apply when using Aisla's online tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aisla-blue.vercel.app/terms.html">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17172f;
+            --purple: #7255e8;
+            --light-purple: #f1edff;
+            --muted: #77778c;
+            --border: #ededf3;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -25,84 +43,129 @@
             line-height: 1.8;
         }
 
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         header {
-            background: white;
-            border-bottom: 1px solid #ededf3;
-            padding: 17px 7%;
+            background: rgba(255,255,255,.97);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
         }
 
         .logo {
-            color: #17172f;
+            color: var(--navy);
             font-size: 26px;
             font-weight: 800;
-            text-decoration: none;
+            letter-spacing: -1px;
         }
 
-        .logo span {
-            color: #7255e8;
+        .logo span,
+        .footer-logo span {
+            color: var(--purple);
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .header-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .header-links a:hover {
+            color: var(--purple);
         }
 
         .back-link {
-            color: #7255e8;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
+            color: var(--purple) !important;
+            background: var(--light-purple);
+            padding: 10px 15px;
+            border-radius: 8px;
         }
 
         .hero {
             text-align: center;
-            padding: 65px 20px 45px;
+            padding: 75px 20px 55px;
             background: radial-gradient(circle at top, #f1edff, #ffffff 70%);
         }
 
+        .hero-label {
+            display: inline-block;
+            background: var(--light-purple);
+            color: var(--purple);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
         .hero h1 {
-            color: #17172f;
-            font-size: clamp(32px, 5vw, 46px);
+            color: var(--navy);
+            font-size: clamp(34px, 5vw, 48px);
             line-height: 1.2;
             margin-bottom: 12px;
+            letter-spacing: -1px;
         }
 
         .hero p {
-            color: #77778c;
+            color: var(--muted);
             font-size: 14px;
         }
 
         .container {
-            max-width: 900px;
-            margin: 0 auto 65px;
+            max-width: 920px;
+            margin: 0 auto 70px;
             padding: 0 20px;
         }
 
         .content-card {
             background: white;
-            border: 1px solid #ededf3;
-            border-radius: 15px;
-            padding: 38px;
-            box-shadow: 0 8px 25px rgba(30, 20, 70, .04);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 42px;
+            box-shadow: 0 8px 25px rgba(30,20,70,.04);
         }
 
         .effective-date {
             display: inline-block;
-            background: #f1edff;
-            color: #7255e8;
+            background: var(--light-purple);
+            color: var(--purple);
             padding: 10px 15px;
             border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 28px;
         }
 
         .section {
-            margin-bottom: 30px;
+            margin-bottom: 32px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
         }
 
         .section h2 {
-            color: #17172f;
+            color: var(--navy);
             font-size: 20px;
             margin-bottom: 11px;
+            line-height: 1.4;
         }
 
         .section p {
@@ -115,6 +178,7 @@
             padding-left: 22px;
             color: #66667a;
             font-size: 14px;
+            margin: 10px 0;
         }
 
         .section li {
@@ -123,69 +187,102 @@
 
         .notice {
             background: #f8f6ff;
-            border-left: 4px solid #7255e8;
-            padding: 17px;
+            border-left: 4px solid var(--purple);
+            padding: 18px;
             border-radius: 7px;
             color: #5e42cd;
             font-size: 13px;
             margin: 20px 0;
-            line-height: 1.7;
+            line-height: 1.8;
+        }
+
+        .section a {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .section a:hover {
+            text-decoration: underline;
         }
 
         footer {
             background: white;
-            border-top: 1px solid #ededf3;
+            border-top: 1px solid var(--border);
             text-align: center;
-            padding: 30px 20px;
+            padding: 35px 20px;
         }
 
         .footer-logo {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 800;
-            color: #17172f;
-            margin-bottom: 10px;
-        }
-
-        .footer-logo span {
-            color: #7255e8;
+            color: var(--navy);
         }
 
         footer p {
-            color: #77778c;
+            color: var(--muted);
             font-size: 12px;
+            margin-top: 7px;
         }
 
         .footer-links {
-            margin: 18px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 23px;
+            margin: 20px 0;
         }
 
         .footer-links a {
-            display: inline-block;
-            margin: 6px 10px;
-            color: #77778c;
-            text-decoration: none;
+            color: var(--muted);
             font-size: 13px;
         }
 
         .footer-links a:hover {
-            color: #7255e8;
+            color: var(--purple);
         }
 
         @media(max-width: 600px) {
             header {
-                padding: 15px 5%;
+                padding: 14px 5%;
+            }
+
+            .header-links {
+                gap: 10px;
+            }
+
+            .header-links a:not(.back-link) {
+                display: none;
             }
 
             .container {
                 padding: 0 13px;
             }
 
+            .hero {
+                padding: 60px 18px 45px;
+            }
+
             .content-card {
-                padding: 24px 18px;
+                padding: 25px 19px;
             }
 
             .section h2 {
                 font-size: 18px;
+            }
+
+            .section p,
+            .section ul {
+                font-size: 13px;
+            }
+
+            .footer-links {
+                gap: 12px 17px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
             }
         }
     </style>
@@ -195,16 +292,21 @@
 
 <header>
     <a href="index.html" class="logo">Aisla<span>.</span></a>
-    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <nav class="header-links" aria-label="Main navigation">
+        <a href="index.html#tools">All Tools</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </nav>
 </header>
 
 <section class="hero">
+    <span class="hero-label">LEGAL INFORMATION</span>
     <h1>Terms & Conditions</h1>
     <p>Please read these terms before using Aisla.</p>
 </section>
 
 <main class="container">
-
     <article class="content-card">
 
         <div class="effective-date">
@@ -220,8 +322,9 @@
             </p>
 
             <p>
-                By accessing Aisla, you acknowledge that you
-                have read and understood these terms.
+                By accessing or using Aisla, you agree to these
+                terms. If you do not agree, please discontinue
+                use of the website.
             </p>
         </section>
 
@@ -233,7 +336,7 @@
                 help users perform common digital tasks.
             </p>
 
-            <p>Our available tools may include:</p>
+            <p>Our available tools include:</p>
 
             <ul>
                 <li>PDF conversion.</li>
@@ -246,8 +349,8 @@
             </ul>
 
             <p>
-                We may introduce, update or discontinue tools
-                as the website develops.
+                We may add, update, restrict or discontinue
+                tools as the website develops.
             </p>
         </section>
 
@@ -270,11 +373,9 @@
             <h2>3. Acceptable Use</h2>
 
             <p>
-                You agree to use Aisla responsibly and
-                lawfully.
+                You agree to use Aisla responsibly and lawfully.
+                You must not:
             </p>
-
-            <p>You must not:</p>
 
             <ul>
                 <li>Use the website to perform illegal activities.</li>
@@ -283,6 +384,7 @@
                 <li>Attempt unauthorized access to website systems.</li>
                 <li>Use the service to violate another person's rights or privacy.</li>
                 <li>Abuse the website in ways that disrupt other users.</li>
+                <li>Use automated methods to overload or disrupt the service.</li>
             </ul>
         </section>
 
@@ -291,26 +393,26 @@
 
             <p>
                 Aisla provides tools for convenience. Results
-                depend on the information, files, device and
-                browser supplied or used by visitors.
+                may depend on the information, files, device,
+                browser and settings supplied or used by visitors.
             </p>
 
             <p>
-                You are responsible for checking your results
-                before relying on them.
+                You are responsible for checking results before
+                relying on them.
             </p>
 
             <ul>
                 <li>
                     <strong>PDF Converter:</strong>
-                    You should check generated documents to
-                    ensure that their contents and layout are correct.
+                    Review generated documents to ensure that
+                    their contents and layout are correct.
                 </li>
 
                 <li>
                     <strong>Image Compressor:</strong>
                     Compression may change image quality,
-                    dimensions and file size.
+                    dimensions, format and file size.
                 </li>
 
                 <li>
@@ -322,9 +424,8 @@
 
                 <li>
                     <strong>QR Code Generator:</strong>
-                    You are responsible for checking that
-                    the generated QR code contains the
-                    intended information.
+                    Check that the generated QR code contains
+                    the intended information and works as expected.
                 </li>
 
                 <li>
@@ -335,8 +436,8 @@
 
                 <li>
                     <strong>Percentage Calculator:</strong>
-                    You should independently verify important
-                    financial or mathematical results.
+                    Independently verify important financial
+                    or mathematical results.
                 </li>
 
                 <li>
@@ -351,8 +452,10 @@
             <h2>5. Your Files and Content</h2>
 
             <p>
-                Aisla's tools are designed to process supported
-                files directly in your browser.
+                Some Aisla tools are designed to process
+                supported files directly in your browser.
+                Processing methods may vary by tool and may
+                involve external libraries or services.
             </p>
 
             <p>
@@ -361,14 +464,15 @@
             </p>
 
             <p>
-                You confirm that you have the necessary rights
-                or permission to use content that you process
-                through Aisla.
+                You must have the necessary rights or permission
+                to use content that you process through Aisla.
             </p>
 
             <p>
                 You should maintain your own copies of important
-                original files and completed documents.
+                original files and completed documents. Aisla
+                does not guarantee recovery of files that are
+                lost or removed from your device.
             </p>
         </section>
 
@@ -378,22 +482,24 @@
             <p>
                 Aisla's password vault is an experimental
                 browser-based feature that allows users to
-                save generated passwords in encrypted form.
+                save password entries in encrypted form.
             </p>
 
             <ul>
-                <li>Users are responsible for protecting their master passwords.</li>
-                <li>Users should maintain secure backups of their encrypted vaults.</li>
+                <li>Protect your master password and do not share it.</li>
+                <li>Keep secure backups of your encrypted vault.</li>
                 <li>The vault does not currently synchronize between devices.</li>
                 <li>Clearing browser storage may permanently remove saved vault data.</li>
-                <li>Forgetting the master password may make stored passwords inaccessible.</li>
+                <li>Forgetting your master password may make stored passwords inaccessible.</li>
             </ul>
 
             <div class="notice">
-                IMPORTANT: The experimental password vault
-                has not been independently security-audited.
-                Do not rely on it as your sole password manager
-                or store important real-world credentials in it.
+                IMPORTANT: The experimental password vault has
+                not been independently security-audited.
+                Encryption does not eliminate every security
+                risk. Do not rely on this feature as your sole
+                password manager or store important real-world
+                credentials in it.
             </div>
         </section>
 
@@ -401,20 +507,20 @@
             <h2>7. Intellectual Property</h2>
 
             <p>
-                Aisla's website branding, design, original
-                content and website materials may be protected
-                by applicable intellectual property laws.
+                Aisla's branding, original website design,
+                text and other original materials may be
+                protected by applicable intellectual property laws.
             </p>
 
             <p>
-                You may not reproduce or commercially exploit
-                protected Aisla materials without appropriate
-                permission.
+                You may not copy, reproduce, redistribute or
+                commercially exploit protected Aisla materials
+                without appropriate permission.
             </p>
 
             <p>
-                You retain any rights you already have in
-                files and content that you submit to the tools.
+                You retain any rights you already have in files
+                and content that you submit to the tools.
             </p>
         </section>
 
@@ -423,19 +529,20 @@
 
             <p>
                 Certain features may depend on external
-                libraries, hosting services or other third-party
-                technologies.
+                libraries, hosting providers, advertising
+                partners or other third-party technologies.
             </p>
 
             <p>
-                These services may have their own terms,
-                availability conditions and privacy policies.
+                Third-party services operate under their own
+                terms, privacy policies and availability
+                conditions.
             </p>
 
             <p>
-                Aisla is not responsible for independent
-                third-party services beyond the responsibilities
-                imposed by applicable law.
+                Aisla does not control independent third-party
+                services. Their use may be subject to additional
+                conditions.
             </p>
         </section>
 
@@ -444,7 +551,7 @@
 
             <p>
                 Aisla may display third-party advertisements
-                or links to external websites in the future.
+                or links to external websites.
             </p>
 
             <p>
@@ -454,9 +561,9 @@
             </p>
 
             <p>
-                Advertisements do not constitute a guarantee
-                or endorsement of the advertised products or
-                services.
+                Advertisements and external links do not
+                constitute a guarantee or endorsement of
+                advertised products or services.
             </p>
         </section>
 
@@ -470,8 +577,9 @@
 
             <p>
                 Maintenance, technical problems, browser
-                limitations or third-party service changes
-                may affect availability.
+                limitations, network interruptions or
+                third-party service changes may affect
+                availability.
             </p>
 
             <p>
@@ -486,9 +594,9 @@
             <p>
                 Aisla is provided on an available-service basis.
                 To the extent permitted by applicable law,
-                we make no guarantee that every tool will
-                operate without errors or produce results
-                suitable for every purpose.
+                we do not guarantee that every tool will operate
+                without errors or produce results suitable
+                for every purpose.
             </p>
 
             <p>
@@ -504,13 +612,13 @@
                 To the extent permitted by applicable law,
                 Aisla and its operator will not be responsible
                 for indirect or consequential losses arising
-                from the use or inability to use the website.
+                from the use of, or inability to use, the website.
             </p>
 
             <p>
-                Nothing in these terms excludes liability
-                that cannot legally be excluded or limited
-                under applicable law.
+                Nothing in these terms excludes or limits
+                liability that cannot legally be excluded
+                or limited under applicable law.
             </p>
         </section>
 
@@ -519,13 +627,19 @@
 
             <p>
                 We may revise these Terms and Conditions
-                when website features or operating practices
-                change.
+                when website features, services or operating
+                practices change.
             </p>
 
             <p>
                 Updated terms will be published on this page
                 with a revised effective date.
+            </p>
+
+            <p>
+                Your continued use of Aisla after updated
+                terms are published constitutes acceptance
+                where permitted by applicable law.
             </p>
         </section>
 
@@ -544,14 +658,13 @@
             <h2>15. Contact</h2>
 
             <p>
-                For questions concerning these Terms and
-                Conditions, please use the official contact
-                information published on the Aisla website.
+                For questions about these Terms and Conditions,
+                please visit our <a href="contact.html">Contact Us</a>
+                page.
             </p>
         </section>
 
     </article>
-
 </main>
 
 <footer>
@@ -562,6 +675,8 @@
     <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms & Conditions</a>
     </div>

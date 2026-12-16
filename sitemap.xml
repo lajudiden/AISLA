@@ -1,14 +1,14 @@
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://aisla-blue.vercel.app/</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/about.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/privacy.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/terms.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/pdf-converter.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/image-compressor.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/video-compressor.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/qr-generator.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/word-counter.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/percentage-calculator.html</loc></url>
-    <url><loc>https://aisla-blue.vercel.app/password-generator.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/about.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/contact.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/privacy.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/terms.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/pdf-converter.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/image-compressor.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/video-compressor.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/qr-generator.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/word-counter.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/percentage-calculator.html</loc></url>
+  <url><loc>https://aisla-blue.vercel.app/password-generator.html</loc></url>
 </urlset>

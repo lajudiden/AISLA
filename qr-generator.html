@@ -2,558 +2,1211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
-    <title>Free QR Code Generator Online | Aisla</title>
-    <meta name="description" content="Create and download QR codes for websites, links and text for free with Aisla.">
-    <meta name="robots" content="index, follow">
+<title>Free QR Code Generator Online | Create QR Codes | Aisla</title>
+<meta name="description" content="Create free custom QR codes for websites, links and text with Aisla. Choose QR code size, colors and error correction, preview and download as PNG.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aisla-blue.vercel.app/qr-generator.html">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Aisla QR Code Generator",
+  "url":"https://aisla-blue.vercel.app/qr-generator.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"Free browser-based QR code generator for URLs and text.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f8f8fc;
-            color: #24243a;
-            line-height: 1.6;
-        }
-
-        header {
-            background: white;
-            border-bottom: 1px solid #ededf3;
-            padding: 17px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            color: #17172f;
-            font-size: 26px;
-            font-weight: 800;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #7255e8;
-        }
-
-        .back-link {
-            color: #7255e8;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 55px 20px 35px;
-        }
-
-        .hero h1 {
-            font-size: clamp(30px, 5vw, 45px);
-            color: #17172f;
-            margin-bottom: 10px;
-        }
-
-        .hero p {
-            color: #77778c;
-            max-width: 550px;
-            margin: auto;
-            font-size: 14px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto 65px;
-            padding: 0 20px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid #ededf3;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 8px 25px rgba(30, 20, 70, 0.04);
-        }
-
-        .card h2 {
-            font-size: 21px;
-            color: #17172f;
-            margin-bottom: 8px;
-        }
-
-        .description {
-            font-size: 13px;
-            color: #77778c;
-            margin-bottom: 22px;
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            margin: 18px 0 8px;
-        }
-
-        input,
-        textarea,
-        select {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #e2e0ea;
-            border-radius: 8px;
-            outline: none;
-            font: inherit;
-            background: white;
-        }
-
-        input:focus,
-        textarea:focus,
-        select:focus {
-            border-color: #7255e8;
-        }
-
-        textarea {
-            min-height: 125px;
-            resize: vertical;
-        }
-
-        .input-help {
-            color: #77778c;
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
-        .settings {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-top: 15px;
-        }
-
-        .primary-button,
-        .download-button,
-        .secondary-button {
-            width: 100%;
-            display: block;
-            padding: 14px 20px;
-            border: none;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            transition: 0.2s;
-        }
-
-        .primary-button {
-            background: #7255e8;
-            color: white;
-        }
-
-        .primary-button:hover {
-            background: #5e42cd;
-        }
-
-        .download-button {
-            background: #17172f;
-            color: white;
-        }
-
-        .secondary-button {
-            background: #f1edff;
-            color: #7255e8;
-        }
-
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .qr-result {
-            margin-top: 30px;
-            padding-top: 25px;
-            border-top: 1px solid #ededf3;
-            text-align: center;
-        }
-
-        .qr-result[hidden] {
-            display: none;
-        }
-
-        .qr-result h2 {
-            margin-bottom: 8px;
-        }
-
-        .qr-result p {
-            color: #77778c;
-            font-size: 13px;
-        }
-
-        #qr-output {
-            width: fit-content;
-            max-width: 100%;
-            margin: 22px auto;
-            padding: 15px;
-            background: white;
-            border: 1px solid #ededf3;
-            border-radius: 12px;
-        }
-
-        #qr-output canvas,
-        #qr-output img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-        }
-
-        .message {
-            margin-top: 15px;
-            font-size: 13px;
-            overflow-wrap: anywhere;
-        }
-
-        .message.error {
-            color: #c62828;
-        }
-
-        .message.success {
-            color: #18834b;
-        }
-
-        .privacy-note {
-            margin-top: 20px;
-            padding: 13px;
-            border-radius: 8px;
-            background: #f1edff;
-            color: #5e42cd;
-            font-size: 12px;
-        }
-
-        footer {
-            padding: 25px 20px;
-            background: white;
-            border-top: 1px solid #ededf3;
-            text-align: center;
-            color: #77778c;
-            font-size: 12px;
-        }
-
-        @media(max-width: 550px) {
-            header {
-                padding: 15px 5%;
-            }
-
-            .card {
-                padding: 21px 15px;
-            }
-
-            .settings {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-        }
-    </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--navy:#17172f;
+--purple:#7255e8;
+--purple-dark:#5e42cd;
+--light-purple:#f1edff;
+--muted:#77778c;
+--border:#ededf3;
+--background:#f8f8fc;
+--success:#18834b;
+--danger:#c62828;
+}
+body{
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+background:var(--background);
+color:#24243a;
+line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+outline:3px solid rgba(114,85,232,.35);
+outline-offset:3px;
+}
+header{
+background:white;
+border-bottom:1px solid var(--border);
+padding:17px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.logo{
+font-size:27px;
+font-weight:800;
+letter-spacing:-1.5px;
+color:var(--navy);
+}
+.logo span,.footer-logo span{color:var(--purple)}
+.back-link{
+color:var(--purple);
+font-size:14px;
+font-weight:700;
+}
+.hero{
+text-align:center;
+padding:65px 20px 45px;
+background:radial-gradient(circle at top,#f0ecff,white 72%);
+}
+.hero-label{
+display:inline-block;
+padding:7px 15px;
+border-radius:30px;
+background:var(--light-purple);
+color:var(--purple);
+font-size:11px;
+font-weight:800;
+margin-bottom:18px;
+}
+.hero h1{
+font-size:clamp(34px,5vw,49px);
+line-height:1.15;
+letter-spacing:-1.8px;
+color:var(--navy);
+margin-bottom:14px;
+}
+.hero h1 span{color:var(--purple)}
+.hero p{
+max-width:620px;
+margin:auto;
+font-size:15px;
+color:var(--muted);
+}
+.container{
+max-width:920px;
+padding:0 20px;
+margin:0 auto 75px;
+}
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:16px;
+padding:32px;
+box-shadow:0 8px 28px rgba(30,20,70,.04);
+}
+.card-heading{margin-bottom:24px}
+.card h2{
+font-size:23px;
+color:var(--navy);
+margin-bottom:6px;
+}
+.description{
+font-size:13px;
+color:var(--muted);
+}
+.field{margin-top:20px}
+.field label{
+display:block;
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+margin-bottom:8px;
+}
+.field input,.field textarea,.field select{
+width:100%;
+padding:13px;
+border:1px solid #e2e0ea;
+border-radius:9px;
+outline:none;
+background:white;
+color:var(--navy);
+font-size:13px;
+}
+.field textarea{
+min-height:140px;
+resize:vertical;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+border-color:var(--purple);
+}
+.input-help{
+font-size:11px;
+color:var(--muted);
+margin-top:7px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+.settings-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0 18px;
+}
+.color-control{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.color-control input[type=color]{
+width:55px;
+height:43px;
+padding:3px;
+border:1px solid var(--border);
+border-radius:8px;
+background:white;
+cursor:pointer;
+}
+.color-control span{
+font-size:12px;
+color:var(--muted);
+}
+.primary-button,.download-button,.secondary-button{
+display:block;
+width:100%;
+padding:15px 20px;
+border:0;
+border-radius:9px;
+margin-top:21px;
+font-size:13px;
+font-weight:800;
+text-align:center;
+transition:.2s;
+}
+.primary-button{
+background:var(--purple);
+color:white;
+}
+.primary-button:hover:not(:disabled){background:var(--purple-dark)}
+.primary-button:disabled{opacity:.5;cursor:not-allowed}
+.download-button{background:var(--navy);color:white}
+.download-button:hover{background:#29294d}
+.secondary-button{background:var(--light-purple);color:var(--purple);margin-top:10px}
+.secondary-button:hover{background:#e6dfff}
+.qr-result{
+margin-top:29px;
+padding-top:27px;
+border-top:1px solid var(--border);
+text-align:center;
+}
+.qr-result[hidden]{display:none}
+.qr-result h2{margin-bottom:7px}
+.qr-result>p{
+font-size:12px;
+color:var(--muted);
+}
+.qr-preview{
+width:fit-content;
+max-width:100%;
+margin:21px auto;
+padding:15px;
+background:white;
+border:1px solid var(--border);
+border-radius:13px;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+#qr-output canvas,#qr-output img{
+display:block;
+max-width:100%;
+height:auto;
+}
+.qr-details{
+background:#faf9ff;
+border:1px solid var(--border);
+border-radius:10px;
+padding:14px;
+margin-top:15px;
+text-align:left;
+}
+.qr-details p{
+font-size:11px;
+color:var(--muted);
+margin-bottom:6px;
+}
+.qr-details strong{
+font-size:12px;
+color:var(--navy);
+overflow-wrap:anywhere;
+}
+.message{
+font-size:12px;
+margin-top:14px;
+overflow-wrap:anywhere;
+}
+.message:empty{display:none}
+.message.error{color:var(--danger)}
+.message.success{color:var(--success)}
+.message.info{color:var(--purple)}
+.privacy-note{
+margin-top:22px;
+padding:15px;
+border-radius:10px;
+background:var(--light-purple);
+color:#5e42cd;
+font-size:12px;
+line-height:1.7;
+}
+.content-section{
+max-width:1050px;
+padding:0 22px;
+margin:0 auto 70px;
+}
+.section-heading{
+text-align:center;
+margin-bottom:30px;
+}
+.section-heading h2{
+color:var(--navy);
+font-size:29px;
+letter-spacing:-.7px;
+}
+.section-heading p{
+color:var(--muted);
+font-size:13px;
+margin-top:7px;
+}
+.steps-grid,.benefits-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+.info-card{
+padding:24px;
+background:white;
+border:1px solid var(--border);
+border-radius:13px;
+}
+.info-number{
+width:35px;
+height:35px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:9px;
+background:var(--light-purple);
+color:var(--purple);
+font-size:13px;
+font-weight:800;
+margin-bottom:15px;
+}
+.info-card h3{
+color:var(--navy);
+font-size:15px;
+margin-bottom:7px;
+}
+.info-card p{
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+.faq-list{
+max-width:820px;
+margin:auto;
+display:grid;
+gap:12px;
+}
+.faq-item{
+background:white;
+border:1px solid var(--border);
+border-radius:11px;
+overflow:hidden;
+}
+.faq-item summary{
+padding:17px 20px;
+font-size:13px;
+font-weight:700;
+color:var(--navy);
+cursor:pointer;
+list-style:none;
+display:flex;
+justify-content:space-between;
+gap:12px;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+content:"+";
+color:var(--purple);
+font-size:20px;
+flex-shrink:0;
+}
+.faq-item[open] summary::after{content:"−"}
+.faq-answer{
+padding:0 20px 18px;
+color:var(--muted);
+font-size:12px;
+}
+.bottom-cta{
+max-width:1000px;
+margin:0 auto 70px;
+padding:40px 25px;
+border-radius:16px;
+background:var(--navy);
+color:white;
+text-align:center;
+}
+.bottom-cta h2{font-size:25px;margin-bottom:8px}
+.bottom-cta p{font-size:13px;color:#d2d1e2;margin-bottom:20px}
+.bottom-cta a{
+display:inline-block;
+padding:12px 23px;
+border-radius:8px;
+background:var(--purple);
+color:white;
+font-size:13px;
+font-weight:700;
+}
+footer{
+background:white;
+border-top:1px solid var(--border);
+padding:32px 20px;
+text-align:center;
+}
+.footer-logo{color:var(--navy);font-size:25px;font-weight:800}
+.footer-logo span{color:var(--purple)}
+footer p{color:var(--muted);font-size:12px;margin-top:7px}
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px 22px;
+margin:19px 0;
+}
+.footer-links a{color:var(--muted);font-size:12px}
+.footer-links a:hover{color:var(--purple)}
+@media(max-width:650px){
+header{padding:15px 5%}
+.hero{padding:48px 18px 35px}
+.hero h1{letter-spacing:-1px}
+.container{padding:0 13px}
+.card{padding:23px 16px}
+.settings-grid{grid-template-columns:1fr}
+.steps-grid,.benefits-grid{grid-template-columns:1fr}
+.content-section{padding:0 15px}
+.section-heading h2{font-size:25px}
+.bottom-cta{margin-left:13px;margin-right:13px;padding:32px 18px}
+.bottom-cta h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
 
 <header>
     <a href="index.html" class="logo">Aisla<span>.</span></a>
-    <a href="index.html" class="back-link">← All Tools</a>
+    <a href="index.html#tools" class="back-link">← All Tools</a>
 </header>
 
 <section class="hero">
-    <h1>QR Code Generator</h1>
+    <span class="hero-label">FREE ONLINE QR TOOL</span>
+    <h1>QR Code Generator<br><span>Make Every Link Scannable.</span></h1>
     <p>
-        Turn links and text into QR codes.
-        Create, preview and download your QR code instantly.
+        Create custom QR codes for websites, links and text.
+        Choose your preferred size and colors, preview your code
+        and download it as a PNG image.
     </p>
 </section>
 
-<main class="container">
+<main>
 
-    <section class="card">
+<section class="container">
+<div class="card">
 
+    <div class="card-heading">
         <h2>Create Your QR Code</h2>
-
         <p class="description">
-            Enter a website address, link or text below.
+            Enter the information you want people to access
+            when they scan your QR code.
         </p>
+    </div>
 
-        <label for="content-type">What do you want to encode?</label>
-
+    <div class="field">
+        <label for="content-type">Content Type</label>
         <select id="content-type">
             <option value="url">Website or URL</option>
             <option value="text">Plain Text</option>
         </select>
+    </div>
 
-        <label for="qr-content">Enter Your Content</label>
-
+    <div class="field">
+        <label for="qr-content">Your Content</label>
         <textarea
             id="qr-content"
             maxlength="2000"
             placeholder="https://example.com"
-        ></textarea>
+            spellcheck="false"
+            aria-label="Content to encode in QR code"></textarea>
 
-        <p class="input-help">
-            Maximum 2,000 characters.
-            <span id="character-count">0</span>/2000
-        </p>
+        <div class="input-help">
+            <span>Maximum 2,000 characters.</span>
+            <span><strong id="character-count">0</strong>/2000</span>
+        </div>
+    </div>
 
-        <div class="settings">
+    <div class="settings-grid">
 
-            <div>
-                <label for="qr-size">QR Code Size</label>
-
-                <select id="qr-size">
-                    <option value="200">200 × 200 pixels</option>
-                    <option value="300" selected>300 × 300 pixels</option>
-                    <option value="400">400 × 400 pixels</option>
-                    <option value="500">500 × 500 pixels</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="qr-colour">QR Code Colour</label>
-
-                <select id="qr-colour">
-                    <option value="#000000">Black</option>
-                    <option value="#17172f">Dark Navy</option>
-                    <option value="#7255e8">Purple</option>
-                    <option value="#14532d">Dark Green</option>
-                    <option value="#1d4ed8">Blue</option>
-                </select>
-            </div>
-
+        <div class="field">
+            <label for="qr-size">QR Code Size</label>
+            <select id="qr-size">
+                <option value="200">200 × 200 pixels</option>
+                <option value="300" selected>300 × 300 pixels</option>
+                <option value="400">400 × 400 pixels</option>
+                <option value="500">500 × 500 pixels</option>
+            </select>
         </div>
 
-        <button class="primary-button" id="generate-button">
-            Generate QR Code
+        <div class="field">
+            <label for="error-level">Error Correction</label>
+            <select id="error-level">
+                <option value="L">Low — Smaller QR pattern</option>
+                <option value="M">Medium</option>
+                <option value="Q">Quartile</option>
+                <option value="H" selected>High — More redundancy</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="qr-colour">QR Code Colour</label>
+            <div class="color-control">
+                <input type="color" id="qr-colour" value="#17172f">
+                <span id="foreground-value">#17172F</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="background-colour">Background Colour</label>
+            <div class="color-control">
+                <input type="color" id="background-colour" value="#ffffff">
+                <span id="background-value">#FFFFFF</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="qr-filename">Download Filename</label>
+            <input
+                type="text"
+                id="qr-filename"
+                value="aisla-qr-code"
+                maxlength="80"
+                placeholder="Enter filename">
+        </div>
+
+    </div>
+
+    <button class="primary-button" id="generate-button" type="button">
+        Generate QR Code →
+    </button>
+
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+
+    <section class="qr-result" id="qr-result" hidden>
+
+        <h2>Your QR Code is Ready!</h2>
+        <p>Scan it with a phone camera to check the encoded content.</p>
+
+        <div class="qr-preview">
+            <div id="qr-output"></div>
+        </div>
+
+        <div class="qr-details">
+            <p>Encoded content</p>
+            <strong id="qr-summary"></strong>
+        </div>
+
+        <div class="qr-details">
+            <p>QR Code Settings</p>
+            <strong id="qr-settings-summary"></strong>
+        </div>
+
+        <button class="download-button" id="download-button" type="button">
+            Download QR Code PNG ↓
         </button>
 
-        <p class="message" id="message" aria-live="polite"></p>
+        <button class="secondary-button" id="copy-content" type="button">
+            Copy Encoded Content
+        </button>
 
-        <section class="qr-result" id="qr-result" hidden>
-
-            <h2>Your QR Code is Ready!</h2>
-
-            <p>Scan it with a phone camera to test it.</p>
-
-            <div id="qr-output"></div>
-
-            <p id="qr-summary"></p>
-
-            <button class="download-button" id="download-button">
-                Download QR Code PNG
-            </button>
-
-            <button class="secondary-button" id="generate-again">
-                Generate Another QR Code
-            </button>
-
-        </section>
-
-        <div class="privacy-note">
-            🔒 Your content is processed in your browser.
-            Aisla does not save your QR code content.
-        </div>
+        <button class="secondary-button" id="generate-again" type="button">
+            Create Another QR Code
+        </button>
 
     </section>
+
+    <div class="privacy-note">
+        🔒 <strong>Your privacy matters.</strong>
+        QR codes are generated inside your browser.
+        Aisla does not save or upload your entered content.
+    </div>
+
+</div>
+</section>
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <h2>How to Create a QR Code</h2>
+        <p>Generate a downloadable QR code in three simple steps.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <article class="info-card">
+            <div class="info-number">01</div>
+            <h3>Enter Your Information</h3>
+            <p>
+                Choose website URL or plain text and enter
+                the information you want to encode.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="info-number">02</div>
+            <h3>Customize Your QR Code</h3>
+            <p>
+                Select the dimensions, colors and error
+                correction level that suit your needs.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="info-number">03</div>
+            <h3>Download Your QR Code</h3>
+            <p>
+                Generate the code, scan-test it and
+                download your PNG image.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <h2>Why Use Aisla QR Code Generator?</h2>
+        <p>Create scannable codes without complicated design software.</p>
+    </div>
+
+    <div class="benefits-grid">
+
+        <article class="info-card">
+            <div class="info-number">✓</div>
+            <h3>Free to Use</h3>
+            <p>
+                Generate and download QR codes without
+                a subscription or conversion fee.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="info-number">🎨</div>
+            <h3>Custom Colors and Sizes</h3>
+            <p>
+                Personalize your QR code with different
+                colors, dimensions and correction settings.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="info-number">🔒</div>
+            <h3>Browser-Based</h3>
+            <p>
+                Your content is processed locally in
+                your browser rather than sent to Aisla's server.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+        <p>Helpful answers about creating and using QR codes.</p>
+    </div>
+
+    <div class="faq-list">
+
+        <details class="faq-item">
+            <summary>What is a QR code?</summary>
+            <div class="faq-answer">
+                A QR code is a two-dimensional barcode that
+                stores information such as a website address
+                or text. A compatible phone camera or QR
+                scanner can read the code.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Is Aisla QR Code Generator free?</summary>
+            <div class="faq-answer">
+                Yes. You can create and download QR code
+                images without paying a generation fee.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I create QR codes for websites?</summary>
+            <div class="faq-answer">
+                Yes. Select Website or URL and enter a valid
+                address beginning with HTTP or HTTPS.
+                The QR code will contain that web address.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I create a QR code for plain text?</summary>
+            <div class="faq-answer">
+                Yes. Select Plain Text and enter your
+                message. Anyone scanning the code can
+                read the encoded text with a compatible
+                QR reader.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I change the QR code colors?</summary>
+            <div class="faq-answer">
+                Yes. You can choose the foreground and
+                background colors. Use a dark foreground
+                against a light background for better
+                scanning reliability.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>What is QR code error correction?</summary>
+            <div class="faq-answer">
+                Error correction adds redundant information
+                to a QR code so some damaged or obscured
+                areas can still be recovered by a scanner.
+                Higher correction levels can make the QR
+                pattern denser.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I print my downloaded QR code?</summary>
+            <div class="faq-answer">
+                Yes. Download the PNG image and insert
+                it into your document or design.
+                Test the printed version with a phone
+                before distributing it.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Does the QR code expire?</summary>
+            <div class="faq-answer">
+                This generator creates a static QR code.
+                The encoded information does not expire
+                because of Aisla. However, a website
+                address may stop working if the destination
+                website changes or becomes unavailable.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Does Aisla store my QR code content?</summary>
+            <div class="faq-answer">
+                No. The content is processed locally in
+                your browser. Aisla does not save the
+                text or website address you enter.
+            </div>
+        </details>
+
+        <details class="faq-item">
+            <summary>Why won't my QR code scan?</summary>
+            <div class="faq-answer">
+                Check that the foreground and background
+                colors have strong contrast. Try using
+                a larger QR code size and avoid printing
+                the code too small or blurring the image.
+            </div>
+        </details>
+
+    </div>
+
+</section>
+
+<section class="bottom-cta">
+    <h2>Explore More Aisla Tools</h2>
+    <p>Discover more free online tools for your everyday tasks.</p>
+    <a href="index.html#tools">Explore All Tools →</a>
+</section>
 
 </main>
 
 <footer>
-    © 2026 Aisla. Free online tools for everyone.
+    <a href="index.html" class="footer-logo">Aisla<span>.</span></a>
+    <p>Your everyday digital toolkit.</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
+    <p>© 2026 Aisla. All rights reserved.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
-    const contentType = document.getElementById("content-type");
-    const qrContent = document.getElementById("qr-content");
-    const qrSize = document.getElementById("qr-size");
-    const qrColour = document.getElementById("qr-colour");
+"use strict";
 
-    const generateButton = document.getElementById("generate-button");
-    const downloadButton = document.getElementById("download-button");
-    const generateAgain = document.getElementById("generate-again");
+// ======================================
+// AISLA QR CODE GENERATOR
+// ======================================
 
-    const qrOutput = document.getElementById("qr-output");
-    const qrResult = document.getElementById("qr-result");
+const contentType = document.getElementById("content-type");
+const qrContent = document.getElementById("qr-content");
+const qrSize = document.getElementById("qr-size");
+const qrColour = document.getElementById("qr-colour");
+const backgroundColour = document.getElementById("background-colour");
+const errorLevel = document.getElementById("error-level");
+const filenameInput = document.getElementById("qr-filename");
 
-    const message = document.getElementById("message");
-    const summary = document.getElementById("qr-summary");
-    const characterCount = document.getElementById("character-count");
+const generateButton = document.getElementById("generate-button");
+const downloadButton = document.getElementById("download-button");
+const generateAgain = document.getElementById("generate-again");
+const copyContentButton = document.getElementById("copy-content");
 
-    let currentQRCode = null;
+const qrOutput = document.getElementById("qr-output");
+const qrResult = document.getElementById("qr-result");
 
-    // UPDATE PLACEHOLDER
+const message = document.getElementById("message");
+const summary = document.getElementById("qr-summary");
+const settingsSummary = document.getElementById("qr-settings-summary");
+const characterCount = document.getElementById("character-count");
 
-    contentType.addEventListener("change", () => {
-        if (contentType.value === "url") {
-            qrContent.placeholder = "https://example.com";
-        } else {
-            qrContent.placeholder = "Enter your message here...";
-        }
+let generatedContent = "";
+
+// ======================================
+// HELPERS
+// ======================================
+
+function showMessage(text,type=""){
+    message.textContent = text;
+    message.className = "message " + type;
+}
+
+function safeFilename(value){
+    return value.trim()
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g,"")
+        .replace(/\s+/g,"-")
+        .replace(/^\.+|\.+$/g,"")
+        .slice(0,80) || "aisla-qr-code";
+}
+
+function updateColourLabels(){
+    document.getElementById("foreground-value").textContent =
+        qrColour.value.toUpperCase();
+
+    document.getElementById("background-value").textContent =
+        backgroundColour.value.toUpperCase();
+}
+
+qrColour.addEventListener("input",updateColourLabels);
+backgroundColour.addEventListener("input",updateColourLabels);
+
+// ======================================
+// CONTENT TYPE
+// ======================================
+
+contentType.addEventListener("change",() => {
+
+    qrContent.placeholder =
+        contentType.value === "url"
+        ? "https://example.com"
+        : "Enter your message here...";
+
+    clearResult();
+
+});
+
+// ======================================
+// CHARACTER COUNT
+// ======================================
+
+qrContent.addEventListener("input",() => {
+
+    characterCount.textContent = qrContent.value.length;
+
+    clearResult(false);
+
+});
+
+[qrSize,errorLevel,qrColour,backgroundColour]
+.forEach(control => {
+
+    control.addEventListener("change",() => {
+        clearResult();
     });
 
-    // CHARACTER COUNT
+});
 
-    qrContent.addEventListener("input", () => {
-        characterCount.textContent = qrContent.value.length;
-    });
+// ======================================
+// CLEAR RESULT
+// ======================================
 
-    // MESSAGE DISPLAY
+function clearResult(clearMessage=true){
 
-    function showMessage(text, type = "") {
-        message.textContent = text;
-        message.className = "message " + type;
+    qrOutput.replaceChildren();
+
+    qrResult.hidden = true;
+
+    generatedContent = "";
+
+    if(clearMessage){
+        showMessage("");
     }
 
-    // GENERATE QR CODE
+}
 
-    function generateQR() {
-        const value = qrContent.value.trim();
+// ======================================
+// URL VALIDATION
+// ======================================
 
-        if (!value) {
-            showMessage("Please enter a website link or some text.", "error");
-            qrContent.focus();
-            return;
-        }
+function validateContent(value){
 
-        if (value.length > 2000) {
-            showMessage("Your content is too long.", "error");
-            return;
-        }
+    if(!value){
+        return "Please enter a website address or text.";
+    }
 
-        if (contentType.value === "url") {
-            try {
-                const parsedURL = new URL(value);
+    if(value.length > 2000){
+        return "Your content exceeds the 2,000-character limit.";
+    }
 
-                if (!["http:", "https:"].includes(parsedURL.protocol)) {
-                    throw new Error("Unsupported URL protocol.");
-                }
-            } catch {
-                showMessage(
-                    "Enter a valid website address beginning with https:// or http://.",
-                    "error"
-                );
-                return;
+    if(contentType.value === "url"){
+
+        try{
+
+            const parsed = new URL(value);
+
+            if(!["http:","https:"].includes(parsed.protocol)){
+                return "Only HTTP and HTTPS website addresses are supported.";
             }
+
+            if(!parsed.hostname.includes(".")){
+                return "Please enter a complete website address.";
+            }
+
+        }catch(error){
+
+            return "Enter a valid website address beginning with https:// or http://.";
+
         }
 
-        if (typeof QRCode === "undefined") {
-            showMessage(
-                "QR library could not load. Check your internet connection and refresh.",
-                "error"
-            );
-            return;
-        }
-
-        const size = Number(qrSize.value);
-        const colour = qrColour.value;
-
-        qrOutput.replaceChildren();
-        qrResult.hidden = true;
-
-        generateButton.disabled = true;
-        generateButton.textContent = "Generating...";
-
-        try {
-            currentQRCode = new QRCode(qrOutput, {
-                text: value,
-                width: size,
-                height: size,
-                colorDark: colour,
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-
-            summary.textContent =
-                "Size: " + size + " × " + size + " pixels";
-
-            qrResult.hidden = false;
-
-            showMessage(
-                "Your QR code has been generated successfully.",
-                "success"
-            );
-
-        } catch (error) {
-            console.error(error);
-
-            qrOutput.replaceChildren();
-            qrResult.hidden = true;
-
-            showMessage(
-                "Could not generate the QR code. Try shorter content.",
-                "error"
-            );
-        } finally {
-            generateButton.disabled = false;
-            generateButton.textContent = "Generate QR Code";
-        }
     }
 
-    generateButton.addEventListener("click", generateQR);
+    return "";
 
-    // DOWNLOAD QR CODE
+}
 
-    downloadButton.addEventListener("click", () => {
-        const canvas = qrOutput.querySelector("canvas");
+// ======================================
+// GENERATE QR CODE
+// ======================================
 
-        if (!canvas) {
-            showMessage(
-                "QR code is not ready yet. Please generate it again.",
-                "error"
-            );
-            return;
-        }
+function generateQR(){
 
-        try {
-            const link = document.createElement("a");
+    const value = qrContent.value.trim();
 
-            link.href = canvas.toDataURL("image/png");
-            link.download = "aisla-qr-code.png";
+    const validationError = validateContent(value);
 
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+    if(validationError){
 
-            showMessage("Your QR code has been downloaded.", "success");
-
-        } catch (error) {
-            console.error(error);
-            showMessage("Could not download the QR code.", "error");
-        }
-    });
-
-    // RESET
-
-    generateAgain.addEventListener("click", () => {
-        qrContent.value = "";
-        characterCount.textContent = "0";
-
-        qrOutput.replaceChildren();
-        qrResult.hidden = true;
-
-        showMessage("Enter new content to generate another QR code.");
+        showMessage(validationError,"error");
 
         qrContent.focus();
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+
+        return;
+
+    }
+
+    if(typeof QRCode === "undefined"){
+
+        showMessage(
+            "The QR code library could not load. Check your internet connection and refresh.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const size = Number(qrSize.value);
+    const foreground = qrColour.value;
+    const background = backgroundColour.value;
+
+    if(foreground.toLowerCase() === background.toLowerCase()){
+
+        showMessage(
+            "Choose different foreground and background colors.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    clearResult();
+
+    generateButton.disabled = true;
+    generateButton.textContent = "Generating QR Code...";
+
+    try{
+
+        const correctionLevels = {
+            L:QRCode.CorrectLevel.L,
+            M:QRCode.CorrectLevel.M,
+            Q:QRCode.CorrectLevel.Q,
+            H:QRCode.CorrectLevel.H
+        };
+
+        const level = errorLevel.value;
+
+        new QRCode(qrOutput,{
+
+            text:value,
+            width:size,
+            height:size,
+            colorDark:foreground,
+            colorLight:background,
+            correctLevel:correctionLevels[level]
+
         });
+
+        generatedContent = value;
+
+        summary.textContent = value.length > 160
+            ? value.slice(0,160) + "..."
+            : value;
+
+        settingsSummary.textContent =
+            size+" × "+size+" pixels · "+
+            "Correction "+level+" · "+
+            foreground.toUpperCase()+" foreground";
+
+        qrResult.hidden = false;
+
+        showMessage(
+            "Your QR code has been generated successfully.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error("QR generation error:",error);
+
+        qrOutput.replaceChildren();
+
+        qrResult.hidden = true;
+
+        showMessage(
+            "Could not generate this QR code. Try reducing the amount of content or selecting a lower correction level.",
+            "error"
+        );
+
+    }finally{
+
+        generateButton.disabled = false;
+        generateButton.textContent = "Generate QR Code →";
+
+    }
+
+}
+
+generateButton.addEventListener("click",generateQR);
+
+// ======================================
+// DOWNLOAD QR CODE AS PNG
+// ======================================
+
+downloadButton.addEventListener("click",async () => {
+
+    if(!generatedContent){
+
+        showMessage(
+            "Generate a QR code before downloading.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    try{
+
+        const canvas = qrOutput.querySelector("canvas");
+        const image = qrOutput.querySelector("img");
+
+        let outputCanvas = canvas;
+
+        // qrcodejs normally provides a canvas.
+        // This fallback supports browsers where
+        // its image element is the available output.
+
+        if(!outputCanvas && image){
+
+            if(!image.complete){
+
+                await new Promise((resolve,reject) => {
+                    image.onload = resolve;
+                    image.onerror = reject;
+                });
+
+            }
+
+            outputCanvas = document.createElement("canvas");
+
+            outputCanvas.width = image.naturalWidth;
+            outputCanvas.height = image.naturalHeight;
+
+            const context = outputCanvas.getContext("2d");
+
+            context.drawImage(
+                image,
+                0,
+                0
+            );
+
+        }
+
+        if(!outputCanvas){
+
+            throw new Error("QR image is not ready. Generate it again.");
+
+        }
+
+        const blob = await new Promise((resolve,reject) => {
+
+            outputCanvas.toBlob(result => {
+
+                if(result){
+                    resolve(result);
+                }else{
+                    reject(new Error("Could not export the QR image."));
+                }
+
+            },"image/png");
+
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = safeFilename(filenameInput.value)+".png";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url),1500);
+
+        showMessage(
+            "Your QR code PNG has been downloaded.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error(error);
+
+        showMessage(
+            error.message || "Could not download the QR code.",
+            "error"
+        );
+
+    }
+
+});
+
+// ======================================
+// COPY CONTENT
+// ======================================
+
+copyContentButton.addEventListener("click",async () => {
+
+    if(!generatedContent) return;
+
+    try{
+
+        await navigator.clipboard.writeText(generatedContent);
+
+        showMessage(
+            "Encoded content copied successfully.",
+            "success"
+        );
+
+    }catch(error){
+
+        showMessage(
+            "Copy was unavailable. Select and copy your original text manually.",
+            "error"
+        );
+
+    }
+
+});
+
+// ======================================
+// GENERATE ANOTHER
+// ======================================
+
+generateAgain.addEventListener("click",() => {
+
+    qrContent.value = "";
+    characterCount.textContent = "0";
+
+    clearResult();
+
+    showMessage(
+        "Enter new content to create another QR code.",
+        "info"
+    );
+
+    qrContent.focus();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
     });
+
+});
+
+updateColourLabels();
+
 </script>
 
 </body>
