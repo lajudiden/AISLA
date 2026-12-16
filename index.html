@@ -5,9 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
+
 <title>Aisla — Free Online Tools for Everyone</title>
-<meta name="description" content="Use Aisla's free online tools for PDF conversion, image and video compression, QR codes, word counting, calculations and password generation.">
+
+<meta name="description" content="Aisla provides free online tools for PDF conversion, HD image and video compression, QR code generation, word counting, percentage calculations and password generation.">
+
 <meta name="robots" content="index, follow">
+
+<meta name="google-site-verification" content="er8p3NrY5EfLUso1ENMyX5btF8fVZ48UID00MjtYi_0">
+
+<link rel="canonical" href="https://aisla-blue.vercel.app/">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -59,7 +66,9 @@ color:#55556a;
 font-size:14px;
 }
 
-.nav-links a:hover,.footer-links a:hover{color:var(--purple)}
+.nav-links a:hover,.footer-links a:hover{
+color:var(--purple);
+}
 
 .nav-cta{
 background:var(--navy);
@@ -82,7 +91,11 @@ color:var(--navy);
 .hero{
 text-align:center;
 padding:95px 20px 75px;
-background:radial-gradient(circle at 50% 0%,#f1edff 0%,#fff 65%);
+background:radial-gradient(
+circle at 50% 0%,
+#f1edff 0%,
+#fff 65%
+);
 }
 
 .hero-label{
@@ -169,7 +182,9 @@ background:#fafaff;
 font-size:14px;
 }
 
-.search-box input:focus{border-color:var(--purple)}
+.search-box input:focus{
+border-color:var(--purple);
+}
 
 .search-icon{
 position:absolute;
@@ -267,9 +282,21 @@ max-width:1150px;
 margin:auto;
 }
 
-.feature-icon{font-size:28px;margin-bottom:12px}
-.feature h3{font-size:16px;margin-bottom:8px;color:var(--navy)}
-.feature p{font-size:13px;color:var(--muted)}
+.feature-icon{
+font-size:28px;
+margin-bottom:12px;
+}
+
+.feature h3{
+font-size:16px;
+margin-bottom:8px;
+color:var(--navy);
+}
+
+.feature p{
+font-size:13px;
+color:var(--muted);
+}
 
 footer{
 padding:38px 7%;
@@ -285,7 +312,10 @@ color:var(--navy);
 margin-bottom:8px;
 }
 
-footer p{color:var(--muted);font-size:13px}
+footer p{
+color:var(--muted);
+font-size:13px;
+}
 
 .footer-links{
 margin:20px 0;
@@ -295,7 +325,10 @@ flex-wrap:wrap;
 gap:10px 24px;
 }
 
-.footer-links a{font-size:13px;color:var(--muted)}
+.footer-links a{
+font-size:13px;
+color:var(--muted);
+}
 
 .footer-bottom{
 padding-top:20px;
@@ -303,12 +336,16 @@ border-top:1px solid var(--border);
 }
 
 @media(max-width:850px){
-.tools-grid{grid-template-columns:repeat(2,1fr)}
+.tools-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
 .nav-links{gap:15px}
 }
 
 @media(max-width:600px){
 .navbar{padding:16px 5%}
+
 .menu-button{display:block}
 
 .nav-links{
@@ -334,10 +371,18 @@ border-bottom:1px solid var(--border);
 .tools-section{padding:50px 5%}
 .section-heading h2{font-size:27px}
 
-.tools-grid{grid-template-columns:1fr;gap:15px}
+.tools-grid{
+grid-template-columns:1fr;
+gap:15px;
+}
+
 .tool-card{padding:23px}
 
-.features-grid{grid-template-columns:1fr;gap:30px}
+.features-grid{
+grid-template-columns:1fr;
+gap:30px;
+}
+
 footer{padding:35px 5%}
 .footer-links{gap:12px 18px}
 }
@@ -347,6 +392,7 @@ footer{padding:35px 5%}
 <body>
 
 <header class="navbar">
+
 <a href="index.html" class="logo">Aisla<span>.</span></a>
 
 <nav class="nav-links" id="nav-links">
@@ -358,18 +404,28 @@ footer{padding:35px 5%}
 
 <a href="#tools" class="nav-cta">Explore Tools</a>
 
-<button class="menu-button" id="menu-button"
+<button
+class="menu-button"
+id="menu-button"
 aria-label="Toggle navigation"
-aria-expanded="false">☰</button>
+aria-expanded="false">
+☰
+</button>
+
 </header>
 
 <main>
 
 <section class="hero" id="home">
-<span class="hero-label">✦ YOUR EVERYDAY DIGITAL TOOLKIT</span>
 
-<h1>Everything you need.<br>
-<span>All in one place.</span></h1>
+<span class="hero-label">
+✦ YOUR EVERYDAY DIGITAL TOOLKIT
+</span>
+
+<h1>
+Everything you need.<br>
+<span>All in one place.</span>
+</h1>
 
 <p>
 Simple, useful and free online tools to help you
@@ -377,7 +433,10 @@ get things done faster. No complicated setup.
 Just choose a tool and get started.
 </p>
 
-<a href="#tools" class="hero-button">Explore Free Tools →</a>
+<a href="#tools" class="hero-button">
+Explore Free Tools →
+</a>
+
 </section>
 
 <section class="tools-section" id="tools">
@@ -389,67 +448,91 @@ Just choose a tool and get started.
 
 <div class="search-box">
 <span class="search-icon">⌕</span>
-<input type="search" id="tool-search"
+
+<input
+type="search"
+id="tool-search"
 placeholder="Search for a tool..."
 aria-label="Search online tools">
 </div>
 
 <div class="tools-grid">
 
-<a class="tool-card" href="pdf-converter.html"
+<a class="tool-card"
+href="pdf-converter.html"
 data-name="pdf converter images text documents">
+
 <div class="tool-icon">📄</div>
 <h3>PDF Converter</h3>
 <p>Convert images and text into downloadable PDF documents.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="image-compressor.html"
+<a class="tool-card"
+href="image-compressor.html"
 data-name="image compressor photo jpg png webp">
+
 <div class="tool-icon">🖼️</div>
 <h3>Image Compressor</h3>
 <p>Reduce image file sizes while preserving excellent visual quality.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="video-compressor.html"
+<a class="tool-card"
+href="video-compressor.html"
 data-name="video compressor mp4 hd whatsapp video">
+
 <div class="tool-icon">🎬</div>
 <h3>Video Compressor</h3>
 <p>Compress videos and prepare high-quality MP4 files for sharing.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="qr-generator.html"
+<a class="tool-card"
+href="qr-generator.html"
 data-name="qr code generator website links text">
+
 <div class="tool-icon">▦</div>
 <h3>QR Code Generator</h3>
 <p>Create and download QR codes for websites, links and text.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="word-counter.html"
+<a class="tool-card"
+href="word-counter.html"
 data-name="word counter characters sentences paragraphs">
+
 <div class="tool-icon">⌨️</div>
 <h3>Word Counter</h3>
 <p>Count words, characters, sentences and paragraphs instantly.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="percentage-calculator.html"
+<a class="tool-card"
+href="percentage-calculator.html"
 data-name="percentage calculator increase decrease maths">
+
 <div class="tool-icon">％</div>
 <h3>Percentage Calculator</h3>
 <p>Calculate percentages and percentage increases or decreases.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
-<a class="tool-card" href="password-generator.html"
+<a class="tool-card"
+href="password-generator.html"
 data-name="password generator encrypted password vault">
+
 <div class="tool-icon">🔐</div>
 <h3>Password Generator</h3>
 <p>Generate random passwords and save them in your encrypted vault.</p>
 <span class="tool-arrow">Open Tool →</span>
+
 </a>
 
 <div class="no-results" id="no-results">
@@ -460,6 +543,7 @@ No matching tools found. Try another search.
 </section>
 
 <section class="features" id="features">
+
 <h2>Why Choose Aisla?</h2>
 
 <div class="features-grid">
@@ -490,6 +574,7 @@ No matching tools found. Try another search.
 <footer>
 
 <div class="footer-logo">Aisla<span>.</span></div>
+
 <p>Your everyday digital toolkit.</p>
 
 <div class="footer-links">
@@ -516,7 +601,11 @@ const noResults = document.getElementById("no-results");
 
 menuButton.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
@@ -528,6 +617,7 @@ navLinks.querySelectorAll("a").forEach(link => {
 
 searchInput.addEventListener("input", () => {
     const query = searchInput.value.toLowerCase().trim();
+
     let visibleCount = 0;
 
     toolCards.forEach(card => {
@@ -536,6 +626,7 @@ searchInput.addEventListener("input", () => {
         ).toLowerCase();
 
         const matches = searchableText.includes(query);
+
         card.hidden = !matches;
 
         if (matches) visibleCount++;
