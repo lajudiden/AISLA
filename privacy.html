@@ -8,16 +8,23 @@
 
     <title>Privacy Policy | Aisla</title>
 
-    <meta name="description" content="Read Aisla's Privacy Policy to understand how information, files, browser storage and privacy are handled when using our free online tools.">
-    <meta name="robots" content="index, follow">
+    <meta name="description" content="Learn how Aisla handles your privacy, files, browser storage, password vault and personal information when using our free online tools.">
 
-    <link rel="canonical" href="https://aisla.vercel.app/privacy.html">
+    <meta name="robots" content="index, follow">
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #17172f;
+            --purple: #7255e8;
+            --light-purple: #f1edff;
+            --muted: #77778c;
+            --border: #ededf3;
         }
 
         body {
@@ -27,9 +34,14 @@
             line-height: 1.8;
         }
 
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         header {
             background: white;
-            border-bottom: 1px solid #ededf3;
+            border-bottom: 1px solid var(--border);
             padding: 17px 7%;
             display: flex;
             justify-content: space-between;
@@ -37,26 +49,25 @@
         }
 
         .logo {
-            color: #17172f;
-            font-size: 26px;
+            color: var(--navy);
+            font-size: 27px;
             font-weight: 800;
-            text-decoration: none;
+            letter-spacing: -1.5px;
         }
 
         .logo span {
-            color: #7255e8;
+            color: var(--purple);
         }
 
         .back-link {
-            color: #7255e8;
-            text-decoration: none;
+            color: var(--purple);
             font-size: 14px;
             font-weight: 600;
         }
 
         .hero {
             text-align: center;
-            padding: 65px 20px 45px;
+            padding: 70px 20px 50px;
             background: radial-gradient(
                 circle at top,
                 #f1edff,
@@ -64,121 +75,145 @@
             );
         }
 
+        .hero-label {
+            display: inline-block;
+            background: var(--light-purple);
+            color: var(--purple);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 15px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+        }
+
         .hero h1 {
-            color: #17172f;
-            font-size: clamp(32px, 5vw, 46px);
-            margin-bottom: 12px;
+            color: var(--navy);
+            font-size: clamp(34px, 5vw, 48px);
             line-height: 1.2;
+            margin-bottom: 12px;
         }
 
         .hero p {
-            color: #77778c;
+            color: var(--muted);
             font-size: 14px;
         }
 
-        .policy-container {
-            max-width: 900px;
-            margin: 0 auto 65px;
+        .container {
+            max-width: 950px;
+            margin: 0 auto 70px;
             padding: 0 20px;
         }
 
         .policy-card {
             background: white;
-            border: 1px solid #ededf3;
+            border: 1px solid var(--border);
             border-radius: 15px;
             padding: 38px;
             box-shadow: 0 8px 25px rgba(30,20,70,.04);
         }
 
         .policy-date {
-            background: #f1edff;
-            color: #7255e8;
-            padding: 10px 15px;
-            border-radius: 8px;
             display: inline-block;
+            background: var(--light-purple);
+            color: var(--purple);
+            padding: 9px 15px;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 700;
-            margin-bottom: 25px;
+            margin-bottom: 28px;
         }
 
         .policy-section {
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .policy-section h2 {
-            color: #17172f;
+            color: var(--navy);
             font-size: 20px;
-            margin-bottom: 11px;
+            margin-bottom: 12px;
         }
 
         .policy-section p {
             color: #66667a;
             font-size: 14px;
-            margin-bottom: 12px;
+            margin-bottom: 13px;
         }
 
         .policy-section ul {
-            padding-left: 22px;
+            padding-left: 23px;
             color: #66667a;
             font-size: 14px;
+            margin-bottom: 13px;
         }
 
         .policy-section li {
             margin-bottom: 8px;
         }
 
-        .policy-section a {
-            color: #7255e8;
-            font-weight: 600;
+        .policy-section strong {
+            color: #34344b;
         }
 
         .notice {
-            background: #f8f6ff;
-            border-left: 4px solid #7255e8;
+            background: #f1edff;
+            border-left: 4px solid var(--purple);
             padding: 17px;
             border-radius: 7px;
             color: #5e42cd;
             font-size: 13px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .warning {
+            background: #fff8e9;
+            border-left: 4px solid #e2ae48;
+            padding: 17px;
+            border-radius: 7px;
+            color: #805b1c;
+            font-size: 13px;
+            line-height: 1.8;
             margin: 20px 0;
         }
 
         footer {
             background: white;
-            border-top: 1px solid #ededf3;
+            border-top: 1px solid var(--border);
             text-align: center;
-            padding: 30px 20px;
+            padding: 35px 20px;
         }
 
         .footer-logo {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 800;
-            color: #17172f;
-            margin-bottom: 10px;
+            color: var(--navy);
         }
 
         .footer-logo span {
-            color: #7255e8;
+            color: var(--purple);
         }
 
         footer p {
+            color: var(--muted);
             font-size: 12px;
-            color: #77778c;
+            margin-top: 7px;
         }
 
         .footer-links {
-            margin: 18px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin: 20px 0;
         }
 
         .footer-links a {
-            display: inline-block;
-            margin: 6px 10px;
-            color: #77778c;
-            text-decoration: none;
+            color: var(--muted);
             font-size: 13px;
         }
 
         .footer-links a:hover {
-            color: #7255e8;
+            color: var(--purple);
         }
 
         @media(max-width: 600px) {
@@ -186,7 +221,11 @@
                 padding: 15px 5%;
             }
 
-            .policy-container {
+            .hero {
+                padding: 55px 18px 40px;
+            }
+
+            .container {
                 padding: 0 13px;
             }
 
@@ -209,291 +248,384 @@
 </header>
 
 <section class="hero">
+    <span class="hero-label">YOUR PRIVACY MATTERS</span>
+
     <h1>Privacy Policy</h1>
-    <p>Your privacy matters. Here's how Aisla handles information.</p>
+
+    <p>Understand how Aisla handles information and protects your privacy.</p>
 </section>
 
-<main class="policy-container">
+<main class="container">
 
-    <article class="policy-card">
+<article class="policy-card">
 
-        <div class="policy-date">
-            EFFECTIVE DATE: DECEMBER 16, 2026
+    <div class="policy-date">
+        LAST UPDATED: DECEMBER 16, 2026
+    </div>
+
+    <section class="policy-section">
+        <p>
+            Welcome to Aisla, your everyday digital toolkit.
+            We provide free online tools designed to make
+            everyday digital tasks easier.
+        </p>
+
+        <p>
+            This Privacy Policy explains how information is
+            handled when you visit our website and use our services.
+        </p>
+
+        <p>
+            By using Aisla, you acknowledge that you have read
+            this policy. Please review it periodically for updates.
+        </p>
+    </section>
+
+    <section class="policy-section">
+        <h2>1. Information We Handle</h2>
+
+        <p>
+            Depending on the tools you use, information may
+            include:
+        </p>
+
+        <ul>
+            <li>Images and videos selected for compression.</li>
+            <li>Text and documents selected for PDF conversion.</li>
+            <li>Text entered into the word counter.</li>
+            <li>Website addresses and text used to generate QR codes.</li>
+            <li>Numbers entered into the percentage calculator.</li>
+            <li>Generated passwords and account labels saved in the password vault.</li>
+            <li>Technical information, such as browser type, device information and connection data processed by hosting or other service providers.</li>
+        </ul>
+
+        <p>
+            Aisla does not currently require registration
+            to access its main tools.
+        </p>
+    </section>
+
+    <section class="policy-section">
+        <h2>2. How Our Tools Process Your Files</h2>
+
+        <p>
+            Our tools are designed to perform most file
+            processing directly inside your browser.
+            This reduces the need to upload your personal
+            files to an Aisla server.
+        </p>
+
+        <ul>
+            <li>
+                <strong>PDF Converter:</strong>
+                Converts supported images and text into
+                downloadable PDF documents in your browser.
+            </li>
+
+            <li>
+                <strong>Image Compressor:</strong>
+                Resizes and compresses supported images
+                using browser-based image processing.
+            </li>
+
+            <li>
+                <strong>Video Compressor:</strong>
+                Processes supported videos using the
+                FFmpeg WebAssembly engine hosted with
+                the website.
+            </li>
+
+            <li>
+                <strong>QR Code Generator:</strong>
+                Creates QR codes from information entered
+                by the visitor.
+            </li>
+
+            <li>
+                <strong>Word Counter:</strong>
+                Analyzes text directly in the browser.
+            </li>
+
+            <li>
+                <strong>Percentage Calculator:</strong>
+                Performs calculations directly in the browser.
+            </li>
+
+            <li>
+                <strong>Password Generator:</strong>
+                Generates passwords using browser
+                cryptographic functionality.
+            </li>
+        </ul>
+
+        <p>
+            Visitors are responsible for downloading and
+            keeping their own copies of important results.
+            Aisla does not guarantee permanent storage
+            of processed files.
+        </p>
+    </section>
+
+    <section class="policy-section">
+        <h2>3. Password Vault and Encryption</h2>
+
+        <p>
+            Aisla includes an experimental password vault
+            that allows users to save generated passwords
+            in encrypted form on their devices.
+        </p>
+
+        <p>
+            The current implementation uses AES-256-GCM
+            encryption with a key derived from a master
+            password using PBKDF2-SHA-256.
+        </p>
+
+        <ul>
+            <li>Encrypted vault records are stored in browser local storage.</li>
+            <li>The master password is not intentionally stored in the vault.</li>
+            <li>Users can download encrypted backup files.</li>
+            <li>The current vault does not synchronize between devices.</li>
+            <li>Clearing browser storage may remove saved vault information.</li>
+            <li>Forgetting the master password may make saved passwords permanently inaccessible.</li>
+        </ul>
+
+        <div class="warning">
+            <strong>Important security notice:</strong>
+            The Aisla password vault is an experimental feature
+            and has not undergone an independent security audit.
+            Do not use it as your only password manager or
+            rely on it to protect important real-world credentials.
         </div>
+    </section>
 
-        <section class="policy-section">
-            <p>
-                Welcome to Aisla. We provide free online tools
-                designed to make everyday digital tasks easier.
-            </p>
+    <section class="policy-section">
+        <h2>4. Cookies and Local Storage</h2>
 
-            <p>
-                This Privacy Policy explains how information is
-                handled when you visit our website and use our tools.
-                Please read it carefully before using the service.
-            </p>
-        </section>
+        <p>
+            Aisla and its service providers may use browser
+            technologies such as cookies, local storage
+            or similar technologies where necessary.
+        </p>
 
-        <section class="policy-section">
-            <h2>1. Information We Collect</h2>
+        <p>
+            The password vault specifically uses browser
+            local storage to keep encrypted records on
+            the visitor's device.
+        </p>
 
-            <p>
-                Aisla is designed to process most user-provided
-                content directly inside the user's browser.
-            </p>
+        <p>
+            Visitors can manage or clear website data
+            through their browser settings. Doing so
+            may affect saved information and tool functionality.
+        </p>
+    </section>
 
-            <p>
-                Depending on how you use the website, information
-                may include:
-            </p>
+    <section class="policy-section">
+        <h2>5. Third-Party Libraries and Services</h2>
 
-            <ul>
-                <li>Images and videos selected for compression.</li>
-                <li>Documents and text selected for PDF conversion.</li>
-                <li>Text entered into the word counter.</li>
-                <li>Website addresses and text used to generate QR codes.</li>
-                <li>Numbers entered into the percentage calculator.</li>
-                <li>Generated passwords and account labels saved in the password vault.</li>
-                <li>Basic technical information processed by our website hosting provider when you visit the website.</li>
-            </ul>
+        <p>
+            Some Aisla tools use external software libraries
+            or services to provide their functionality.
+        </p>
 
-            <p>
-                We do not currently require visitors to create
-                an account to use the main tools.
-            </p>
-        </section>
+        <p>These currently include:</p>
 
-        <section class="policy-section">
-            <h2>2. How Our Tools Handle Your Files</h2>
+        <ul>
+            <li>jsPDF for PDF generation.</li>
+            <li>QRCode.js for QR code generation.</li>
+            <li>FFmpeg WebAssembly for video processing.</li>
+            <li>Hosting and content delivery services.</li>
+        </ul>
 
-            <p>
-                Aisla's tools are designed to process user files
-                locally in the browser rather than upload them
-                to an Aisla server.
-            </p>
+        <p>
+            Some library resources may be requested from
+            third-party content delivery networks. When
+            a browser makes these requests, those providers
+            may receive ordinary connection information,
+            including IP addresses and browser details.
+        </p>
 
-            <ul>
-                <li><strong>PDF Converter:</strong> Images and text are processed in the browser to create PDF documents.</li>
-                <li><strong>Image Compressor:</strong> Images are resized and compressed in the browser.</li>
-                <li><strong>Video Compressor:</strong> Video files are processed using the locally hosted FFmpeg browser engine.</li>
-                <li><strong>QR Code Generator:</strong> Entered text and website addresses are used to create QR codes in the browser.</li>
-                <li><strong>Word Counter:</strong> Text is analyzed directly in the browser.</li>
-                <li><strong>Percentage Calculator:</strong> Calculations take place directly in the browser.</li>
-                <li><strong>Password Generator:</strong> Passwords are generated using browser cryptographic functions.</li>
-            </ul>
+        <p>
+            Third-party providers operate under their own
+            privacy policies and practices. Aisla does
+            not control their independent data handling.
+        </p>
+    </section>
 
-            <p>
-                Users should download their generated files and
-                keep their own copies. Aisla does not guarantee
-                permanent storage of processed files.
-            </p>
-        </section>
+    <section class="policy-section">
+        <h2>6. Advertising and Monetization</h2>
 
-        <section class="policy-section">
-            <h2>3. Password Vault and Local Storage</h2>
+        <p>
+            Aisla is designed to provide free access to
+            its online tools.
+        </p>
 
-            <p>
-                Aisla includes an experimental password vault
-                that allows users to save generated passwords.
-            </p>
+        <p>
+            We may introduce advertising services,
+            including Google AdSense, to support
+            website maintenance and development.
+        </p>
 
-            <p>
-                The vault encrypts stored password records using
-                AES-256-GCM encryption. A master password is used
-                with PBKDF2-SHA-256 to derive the encryption key.
-            </p>
+        <p>
+            If third-party advertising is introduced,
+            advertising providers may use cookies or
+            similar technologies to display and measure
+            advertisements, subject to applicable law
+            and their own policies.
+        </p>
 
-            <ul>
-                <li>The encrypted vault is stored in the browser's local storage.</li>
-                <li>The master password is not intentionally stored by Aisla.</li>
-                <li>Users can create and download encrypted backup files.</li>
-                <li>The vault does not currently synchronize passwords between devices.</li>
-                <li>Clearing browser data may permanently remove the locally stored vault.</li>
-            </ul>
+        <p>
+            Where legally required, appropriate consent
+            mechanisms and privacy disclosures will
+            be implemented before relevant technologies
+            are used.
+        </p>
+    </section>
 
-            <div class="notice">
-                IMPORTANT: The password vault is an experimental
-                feature and has not been independently security-audited.
-                Do not rely on it as the sole storage location for
-                important credentials. Losing your master password
-                may make your vault permanently inaccessible.
-            </div>
-        </section>
+    <section class="policy-section">
+        <h2>7. How Information May Be Used</h2>
 
-        <section class="policy-section">
-            <h2>4. Cookies and Browser Storage</h2>
+        <p>
+            Information handled through Aisla and its
+            service providers may be used to:
+        </p>
 
-            <p>
-                Some Aisla features use browser storage to remember
-                information or support website functionality.
-            </p>
+        <ul>
+            <li>Provide requested online tools.</li>
+            <li>Maintain website performance and functionality.</li>
+            <li>Identify and resolve technical problems.</li>
+            <li>Protect the website against misuse and security threats.</li>
+            <li>Improve the user experience.</li>
+            <li>Support advertising and website operations if such services are introduced.</li>
+        </ul>
+    </section>
 
-            <p>
-                In particular, the password vault uses local storage
-                to retain encrypted records on the user's device.
-            </p>
+    <section class="policy-section">
+        <h2>8. Data Sharing</h2>
 
-            <p>
-                Your browser settings allow you to manage or clear
-                local website data. Removing this data may affect
-                features that depend on it.
-            </p>
-        </section>
+        <p>
+            Aisla does not intentionally sell user-provided
+            files or passwords.
+        </p>
 
-        <section class="policy-section">
-            <h2>5. Third-Party Services and Libraries</h2>
+        <p>
+            Information may be processed by hosting,
+            infrastructure, advertising or other service
+            providers where needed to operate the website
+            and its features.
+        </p>
 
-            <p>
-                Certain tools use third-party software libraries
-                to provide functionality.
-            </p>
+        <p>
+            Information may also be disclosed where
+            required by applicable law or to address
+            legitimate security and legal concerns.
+        </p>
+    </section>
 
-            <p>These may include:</p>
+    <section class="policy-section">
+        <h2>9. Data Security</h2>
 
-            <ul>
-                <li>jsPDF for PDF generation.</li>
-                <li>QRCode.js for QR code generation.</li>
-                <li>FFmpeg WebAssembly for video processing.</li>
-                <li>Website hosting and content delivery services.</li>
-            </ul>
+        <p>
+            We aim to use appropriate technical measures
+            to protect the website and its functionality.
+        </p>
 
-            <p>
-                Some libraries may be loaded from external
-                content delivery networks. When your browser
-                requests these resources, the relevant providers
-                may receive ordinary connection information,
-                such as your IP address and browser details.
-            </p>
+        <p>
+            However, no online service, browser,
+            encryption implementation or electronic
+            storage system can be guaranteed to be
+            completely secure.
+        </p>
 
-            <p>
-                These providers operate under their own policies.
-                Aisla does not control their independent data
-                handling practices.
-            </p>
-        </section>
+        <p>
+            Visitors should take care when entering
+            sensitive information into online tools
+            and maintain their own secure backups.
+        </p>
+    </section>
 
-        <section class="policy-section">
-            <h2>6. Advertising and Monetization</h2>
+    <section class="policy-section">
+        <h2>10. Children's Privacy</h2>
 
-            <p>
-                Aisla may introduce third-party advertising
-                services in the future to support the operation
-                and maintenance of the website.
-            </p>
+        <p>
+            Aisla is a general-purpose online tools website.
+            We do not knowingly seek personal information
+            from children in violation of applicable laws.
+        </p>
 
-            <p>
-                Where advertising or analytics services are
-                introduced, this Privacy Policy will be updated
-                to explain the relevant data practices.
-            </p>
+        <p>
+            Where applicable, parents and guardians should
+            supervise children's use of online services.
+        </p>
+    </section>
 
-            <p>
-                Third-party advertising providers may use cookies
-                or similar technologies where applicable.
-                Their own privacy policies will also apply.
-            </p>
-        </section>
+    <section class="policy-section">
+        <h2>11. Your Privacy Rights and Choices</h2>
 
-        <section class="policy-section">
-            <h2>7. How We Use Information</h2>
+        <p>
+            Depending on your location and applicable
+            data protection laws, you may have rights
+            to request access to, correction or deletion
+            of certain personal information.
+        </p>
 
-            <p>
-                Information handled through Aisla may be used
-                to:
-            </p>
+        <p>
+            You may also manage browser cookies and
+            local storage through your device settings.
+        </p>
 
-            <ul>
-                <li>Provide the requested online tools.</li>
-                <li>Maintain website functionality and performance.</li>
-                <li>Identify and resolve technical problems.</li>
-                <li>Maintain website security.</li>
-                <li>Improve the overall user experience.</li>
-            </ul>
+        <p>
+            Where applicable, you may exercise your
+            privacy rights through the official contact
+            information published by Aisla.
+        </p>
+    </section>
 
-            <p>
-                We do not currently operate a central account
-                system for storing the files processed by
-                the browser-based tools.
-            </p>
-        </section>
+    <section class="policy-section">
+        <h2>12. External Websites</h2>
 
-        <section class="policy-section">
-            <h2>8. Data Security</h2>
+        <p>
+            Aisla may provide links to third-party websites
+            or services in the future.
+        </p>
 
-            <p>
-                We aim to protect the website and its functionality
-                using appropriate technical measures.
-            </p>
+        <p>
+            These websites operate independently and
+            have their own privacy practices.
+            We encourage visitors to review their
+            policies before sharing information with them.
+        </p>
+    </section>
 
-            <p>
-                However, no website, software system or method
-                of electronic storage can guarantee complete
-                security.
-            </p>
+    <section class="policy-section">
+        <h2>13. Changes to This Privacy Policy</h2>
 
-            <p>
-                Users should avoid entering highly sensitive
-                information into tools unless they understand
-                the risks involved.
-            </p>
-        </section>
+        <p>
+            We may update this policy when the website,
+            its technologies, advertising arrangements
+            or data practices change.
+        </p>
 
-        <section class="policy-section">
-            <h2>9. Children's Privacy</h2>
+        <p>
+            Any updated policy will be published on
+            this page with a revised update date.
+        </p>
+    </section>
 
-            <p>
-                Aisla is a general-purpose online tools website.
-                We do not knowingly seek personal information
-                from children in violation of applicable laws.
-            </p>
+    <section class="policy-section">
+        <h2>14. Contact</h2>
 
-            <p>
-                Parents and guardians should supervise children's
-                use of online services where appropriate.
-            </p>
-        </section>
+        <p>
+            For questions, concerns or requests relating
+            to this Privacy Policy, please use the
+            official contact information published
+            on the Aisla website.
+        </p>
 
-        <section class="policy-section">
-            <h2>10. Your Privacy Choices</h2>
+    </section>
 
-            <p>
-                Depending on the laws applicable to your location,
-                you may have rights concerning your personal
-                information.
-            </p>
-
-            <p>
-                You can also manage local website data through
-                your browser settings.
-            </p>
-        </section>
-
-        <section class="policy-section">
-            <h2>11. Changes to This Policy</h2>
-
-            <p>
-                We may update this Privacy Policy when features,
-                technologies or data practices change.
-            </p>
-
-            <p>
-                Updated versions will be published on this page.
-                Please review this page periodically.
-            </p>
-        </section>
-
-        <section class="policy-section">
-            <h2>12. Contact</h2>
-
-            <p>
-                For questions about this Privacy Policy or
-                privacy-related concerns, please contact
-                the Aisla website operator using the official
-                contact information published on the website.
-            </p>
-        </section>
-
-    </article>
+</article>
 
 </main>
 
@@ -506,7 +638,9 @@
     <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About Us</a>
         <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
     </div>
 
     <p>© 2026 Aisla. All rights reserved.</p>
