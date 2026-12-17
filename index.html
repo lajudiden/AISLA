@@ -452,6 +452,9 @@
             }
         }
     </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#7255e8">
+</head>
 </head>
 
 <body>
@@ -678,6 +681,13 @@
                 visibleCount === 0 ? "block" : "none";
         });
     </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
 </body>
 </html>
