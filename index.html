@@ -11,15 +11,26 @@
         gtag('config', 'G-J705H8Z0WP');
     </script>
 
+    <!-- Monetag In-Page Push -->
+    <script>
+        (function(s){
+            s.dataset.zone = '12515063';
+            s.src = 'https://nap5k.com/tag.min.js';
+        })([document.documentElement, document.body]
+            .filter(Boolean).pop()
+            .appendChild(document.createElement('script')));
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#7255e8">
 
     <title>Aisla — Free Online Tools for Everyone</title>
     <meta name="description" content="Aisla provides free online tools for PDF conversion, HD image and video compression, QR code generation, word counting, percentage calculations and password generation.">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="er8p3NrY5EfLUso1ENMyX5btF8fVZ48UID00MjtYi_0">
     <link rel="canonical" href="https://aisla-blue.vercel.app/">
+    <link rel="manifest" href="/manifest.webmanifest">
 
     <style>
         * {
@@ -452,9 +463,6 @@
             }
         }
     </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#7255e8">
-</head>
 </head>
 
 <body>
@@ -681,13 +689,18 @@
                 visibleCount === 0 ? "block" : "none";
         });
     </script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js")
-      .catch(error => console.error("Service worker error:", error));
-  });
-}
-</script>
+
+    <!-- Register Monetag / AISLA service worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js")
+                    .catch(error =>
+                        console.error("Service worker error:", error)
+                    );
+            });
+        }
+    </script>
+
 </body>
 </html>
